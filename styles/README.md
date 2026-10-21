@@ -12,6 +12,7 @@ likes it, save a copy here as a new preset.
 | preset | look | first used |
 |---|---|---|
 | `riso-indigo.md` | two-ink risograph objects (indigo + ultramarine) on flat ink-black and off-white grounds, editorial serif + variable sans, acid yellow kept for the brand mark | the ZAPS launchpad ad, 2026-10 |
+| `gold-noir.md` | night-black field lit by warm gold light (rims, thin chart lines, slow particles), calm cream serif, yellow kept for the brand mark | the ZAPS Activity Markets teaser, 2026-10 |
 
 ## How a style is used
 
@@ -39,3 +40,12 @@ likes it, save a copy here as a new preset.
    how fast the camera may move.
 7. Sound feel: the palette of the music and SFX.
 8. Two or three reference images or films, with what to take from each.
+
+## Reusing elements across styles
+
+Elements made in one style can move to another by a luminance recolour: map
+each pixel's brightness onto the new style's dark-to-light ramp after
+stretching the contrast (2nd to 98th percentile, gamma 0.75). The ZAPS
+Activity Markets teaser moved its indigo riso avatars, hand and coin to
+gold-noir this way; they read as gold print, flatter than freshly generated
+gold-lit objects. Offer both: recolour (instant) or regenerate (closer).
