@@ -89,6 +89,9 @@ Rules for the gates:
 - **The story is signed off before anything visual is made.** If the user
   reopens the story at any later gate, stop every running build at once and go
   back to G2. Earlier "just make it" autonomy does not cover story changes.
+- **A new story reuses the old build.** When the story changes after a cut
+  exists, map each new beat to the shot code it can reuse and build only the
+  new parts (`references/lessons.md` 23).
 - Before launching any big agent or workflow, show the user the prompt, model,
   effort and the outputs they will see, and wait for a clear "go". An answer
   to a side question is not approval.

@@ -235,3 +235,15 @@ seeing it from scratch. Mix element and kinetic type scenes, with designed
 hand-offs both ways; a new idea is said in a type scene. Show the real
 thing, not a metaphor. Offer a voice-over (Kokoro). End with the first-time
 viewer pass (G9).
+
+## 23. A new story is not a new build
+
+After the Activity Markets story was rewritten, the client said: "in the
+existing video there are parts which are fine. The animation is pretty good.
+So don't create everything from scratch again... whatever you can reuse,
+please reuse it."
+
+**Rule:** when the story changes after a cut exists, map every new beat to the
+existing shot code it can reuse (re-time, re-compose, re-skin) before planning
+anything new, write that map into `MINDSET.md`, and build only what is new.
+The motion director and builders start from the old shot files.
