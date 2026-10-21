@@ -82,6 +82,12 @@ The agent runs every prompt itself; nobody waits for the user.
    (rate limit, captcha, logged out) and fall back to manual for the rest.
 4. Then go on with the intake below (step 3 of the manual path).
 
+ChatGPT's chat-history memory can carry a subject from one chat into another
+(a hippo prompt came back as a duck; a frog came back beside a cat). Look at
+every image for the right subject. Temporary chat does not help: it refuses
+images. The real fix is the user turning off "Reference chat history" in
+ChatGPT settings, personalisation, memory.
+
 Never type the user's passwords anywhere and never log into their email. The
 plan has image limits; if ChatGPT refuses or limits, stop and say so.
 

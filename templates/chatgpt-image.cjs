@@ -8,6 +8,7 @@ const MAX_TABS = 3; // the user's limit: never more than 3 ChatGPT tabs
 
 async function openChat(ctx) {
   const page = await ctx.newPage();
+  // not ?temporary-chat=true: it refuses image generation
   await page.goto('https://chatgpt.com/', {waitUntil: 'domcontentloaded'});
   const box = page.locator('#prompt-textarea, .ProseMirror[contenteditable="true"]').first();
   await box.waitFor({timeout: 30000});
@@ -24,6 +25,9 @@ async function generate(ctx, prompt, out) {
     await page.waitForTimeout(500);
     const send = page.locator('[data-testid="send-button"]');
     if (await send.count()) await send.click(); else await page.keyboard.press('Enter');
+    await page.waitForTimeout(2500);
+    // the send can be swallowed while the page settles: if the prompt is still in the box, send again
+    if ((await box.innerText().catch(() => '')).trim().length > 20) await page.keyboard.press('Enter');
     const t0 = Date.now();
     let src = null;
     while (Date.now() - t0 < 6 * 60000) {
