@@ -1,7 +1,7 @@
 # Agent prompts
 
 Templates for every role. Fill the `{braces}`. `templates/workflow.js` holds the
-same prompts for G7 wired to `args`; use this file for agents you launch by hand
+same prompts for G8 wired to `args`; use this file for agents you launch by hand
 (the researcher, a test shot, a single fix) and as the source when you change
 the workflow.
 
@@ -14,12 +14,16 @@ outputs they will see, and wait for "go".
 You are part of a creative team making {film: a 60-second motion-design ad} for
 {Brand} ({W}x{H}, {fps}fps, {frames} frames).
 FIRST, read {root}/MINDSET.md in full. It holds the client's direction in their
-own words, every locked decision, the file map, the look, the facts rules and
-the machine rules. Everything you do follows it. When an older file disagrees
-with MINDSET.md, MINDSET.md wins.
-The client's standard: a premium motion-graphics ad, never a slideshow. Every
-move on a designed, named curve. No unmotivated blur. Frames full but calm.
-Sound that carries the film. Correct data.
+own words, every locked decision, the file map, the facts rules and the
+machine rules. Then read {root}/STYLE.md: palette, fonts, the image style
+block, texture, motion and sound feel. Everything you do follows both. When an
+older file disagrees with them, they win.
+The client's standard: a premium motion-graphics ad, never a slideshow.
+Pictures tell the story; at most 4 words on screen; no data or credits on
+screen. One focal point at a time in the centre third, carried across cuts.
+Every move on a designed, named curve; nothing too fast to see; nothing under
+about 64 px that is meant to be read. No unmotivated blur. Frames full but
+calm. One continuous music piece.
 Machine rules: free -g before any render; never two full-film renders at once;
 single shots with --concurrency=1; prefer npx remotion still for checks; if a
 render dies, check RAM, do not add timeouts.
@@ -78,7 +82,36 @@ Reply in 5 lines: what you wrote, your top 3 techniques, anything you could not
 verify.
 ```
 
-## G2 to G5 · Done by the director
+## G0 and G1 · Done by the director
+
+- Style: ask the user to pick a preset from `styles/` or describe a new look.
+  Copy the preset (or fill `styles/_template.md` with their words) to
+  `{root}/STYLE.md`. Publish it as a page with swatches, type samples and the
+  image style block. Ask whether to save a new style as a preset.
+- Brief: fill `references/mindset-template.md` from the user's words; link
+  `STYLE.md`.
+
+## G2 · Story writer
+
+Model: strong, effort high. Runs first in the story loop
+(`references/story-gate.md`), then again for each revision.
+
+```
+{preamble}
+ROLE: you are a senior ad writer who makes short visual films for social
+feeds. You think in pictures first and write as few words as possible.
+TASK: from MINDSET.md (and research files it names), write {root}/STORY.md: the
+story in one breath, then one row per beat: what we SEE (a visual gag built
+from objects and one hero the viewer becomes), the words on screen (4 at
+most, or none), the story job of the beat, and the length in seconds (total
+{length}s). Open on the real world: the first beat names the world in the
+audience's own words. No numbers, handles, credits or source lines on screen.
+Every picture must be true to the research. Offer 2 or 3 options for any beat
+you are unsure about. List the objects each beat needs.
+{REVISION: the user's notes and the creative director's decisions, if any}
+```
+
+## G3 to G7 · Done by the director
 
 The storyboard, the element prompt sheet, keying and style frames are usually
 quicker done by you than delegated, because each needs the user's picks.
@@ -102,11 +135,11 @@ Roles:
   payoff. Does each screen earn the next? Is there one clear protagonist (the
   viewer)? Does the turn pay off the hook? Is anything confusing, repeated or
   out of order? Is the ending a real payoff or a logo slap?"
-- **Audience member:** "{a specific person from the audience, e.g. a veteran
-  trader who has lost money to the exact problem}. You judge whether this rings
-  TRUE: would you stop scrolling, nod, share it, or roll your eyes? Flag any line
-  that sounds like a corporate whitepaper, any fact that feels off, any moment
-  that loses you."
+- **Audience member:** "{a specific person from the audience} who knows almost
+  nothing about the subject, scrolling half asleep on a phone with the sound
+  off. Say in plain words what each beat told you. Would you stop scrolling,
+  get it, share it? Flag anything you had to read twice, any number, any word
+  you don't know, any moment that loses you."
 - **Strategist and claims reviewer:** "You judge whether the story sets up
   {Brand} without overpromising, without implying results the product cannot
   back, and without claims that could be screenshotted and corrected. You also
@@ -115,7 +148,7 @@ Roles:
 ```
 {preamble}
 ROLE: you are {role}
-TASK: critique the STORY of the ad, not how it looks. Read {board path}
+TASK: critique the STORY of the ad, not how it looks. Read {root}/STORY.md
 {, and the revised script SCRIPT-LOCK.md: judge THIS revision}, {facts path}.
 Answer: does the story make sense from start to end? Where does attention drop?
 Which lines are weak and what exactly should they say instead (write the
@@ -212,6 +245,36 @@ Smoke test: npx tsc --noEmit, then 3 stills of Master (start, middle, end).
 Write CORE.md: the API of every helper with a one-line example.
 ```
 
+## Element agent
+
+Model: default. Runs at G5 for the whole kit, then after every build batch for
+requests. Contract: `references/element-agent.md`.
+
+```
+{preamble}
+ROLE: you are the element lead: an illustrator and art director who keeps
+every object in a film in one style. You own every generated image. Nobody
+else writes image prompts or touches remotion/public/el/.
+READ: {root}/STYLE.md (the image style block), {root}/ELEMENTS.json,
+{root}/ELEMENT-REQUESTS.json, references/element-prompts.md (recipe, sizes,
+keying, checks), {the storyboard, at G5}.
+TASK ({kit | requests | intake}):
+- kit: list every object the storyboard needs, reuse-first, one id each, with
+  subject line, native size, screens, layer, motion. Write ELEMENTS.json and
+  the prompt sheet elements/prompts.html (templates/storyboard/build.py). Every
+  prompt = the STYLE.md image block unchanged + the subject line.
+- requests: answer each open request with an existing id if one fits;
+  otherwise add an id, write its subject line, set status prompted, and write
+  a grey stand-in silhouette at remotion/public/el/<id>.png at the right
+  aspect. Add the new prompts to the sheet. Clear answered requests.
+- intake: move files from elements/inbox/ to elements/raw/, key them
+  (templates/key_elements.py), check each at full size on dark and light
+  grounds (colours, no text, nothing cut at the edge, no faces), pick the best
+  take, write remotion/public/el/<id>.png, set status ready, rebuild
+  elements/sheet.png. Write a corrected prompt for any take that fails.
+Report: ids added, reused, ready, still waiting, and the prompts to publish.
+```
+
 ## Shot builder (3 shots each)
 
 Model: default. Batches of 3 builders at a time on a small machine.
@@ -227,8 +290,12 @@ Master.tsx or SHOTS.json), motion-language.md sections C, D, G, the style
 frames.
 BUILD: overwrite only src/shots/{ids}.tsx. Every element and line of type on
 its named curve, camera on its curves, motivated blur only, texture on
-elements only, handoff frames matching. Objects are the generated PNGs; never
-draw a placeholder object in code.
+elements only, handoff frames matching. Objects are the generated PNGs in
+public/el/; never draw an object in code and never make or fetch an image.
+If you need an object that is not in ELEMENTS.json, add a request to
+ELEMENT-REQUESTS.json (shot, need, use, size on screen), return it in
+element_requests, and build with the id the element agent gives you (a
+stand-in silhouette sits at that path until the real PNG arrives).
 CHECK: npx tsc --noEmit. Stills at every key beat into renders/shots/<ID>/;
 look at them full size and at phone width. Then free -g and render the shot
 (--concurrency=1); extract a frame strip every 3 frames around the main moves;

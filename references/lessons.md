@@ -144,5 +144,66 @@ Viewers check numbers. The example brief caught two different wallet groups
 from one article that a draft had merged into one line ("4 wallets, $6k in,
 $121k out" mixed a 4-wallet group with a 5-wallet group).
 
-**Rule:** one facts file is the only source of numbers on screen, with caveats
-next to each fact. A fact error is a blocker in review.
+**Rule:** one facts file is the only source of truth behind the film, with
+caveats next to each fact. In an explainer that shows numbers, a fact error is
+a blocker. In an ad, see lesson 15: the facts stay off screen.
+
+## 15. An ad is not a research paper
+
+A later cut had real numbers, percentages, wallet counts and a source credit
+under almost every line. It was accurate and the client rejected it: "text
+text text… we don't have to show the exact data points… it's not a research
+paper… a marketing video where the primary audience might be dumb."
+
+**Rule:** pictures carry each beat as a small visual gag with objects and one
+hero; words only name what the picture shows (4 at most); no numbers, handles
+or credits on screen. The research keeps every picture true underneath.
+
+## 16. Say what world this is, first
+
+The same review: "we have to reference real world stuff… flash these words in
+the beginning itself so that they know what this video is about." A clever
+hook that never names the world leaves a scroller guessing.
+
+**Rule:** the first seconds name the world in the audience's words (for the
+example: memecoins, pump.fun, launchpads, the trenches).
+
+## 17. Sign off the story before anything visual
+
+The story changed after a full rebuild had started, and the client stopped it:
+"Don't work on the video yet until I finalize the story." Earlier "don't ask
+me, just make it" autonomy did not cover a story change.
+
+**Rule:** gate G2. The user signs off the story before the storyboard. If they
+reopen it later, stop every running build.
+
+## 18. One eye path, one music track
+
+After the first full build the client named the two biggest problems: "there
+is no path that a user can follow… the user has to only look at one place" and
+"the background music is not really consistent. It's changing and it's getting
+stopped."
+
+**Rule:** one focal point at a time in the centre third, carried across cuts
+and planned per beat in the motion plan; one continuous music piece on a beat
+grid, changing only by layers and filter. Ambient shapes in corners stay quiet
+by rule, or they become a second focus.
+
+## 19. One owner for every image
+
+Builders that pulled or drew their own objects drifted from the style, and
+fixes put loud props back in the corners. A single element agent with one
+style block, a registry and a request queue keeps every object in one family
+and lets builders keep working on stand-ins.
+
+**Rule:** only the element agent makes or places images (`element-agent.md`).
+
+## 20. When a shot plateaus, write the spec yourself
+
+The set piece went through four rounds of small review fixes and stayed the
+weakest shot. A frame-by-frame spec from the director (beat by beat:
+anticipation, drop, impact, the fall, the slam, the pull-out, with the focal
+point and curve for each) fixed it in one pass.
+
+**Rule:** after two rounds without a real gain on one shot, stop routing
+review notes; write the beat spec and give it to one animator at high effort.

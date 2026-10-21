@@ -1,0 +1,41 @@
+# Styles
+
+A style is the look of one film, written once and used by every agent: the
+palette, the fonts, the image style block that every generated element
+shares, the texture rules, how the motion feels and how the sound feels.
+
+The director asks for the style at the very start (gate G0). The user either
+picks a preset from this folder or describes a new one. A new style is
+written to the film folder as `STYLE.md` from `_template.md`. If the user
+likes it, save a copy here as a new preset.
+
+| preset | look | first used |
+|---|---|---|
+| `riso-indigo.md` | two-ink risograph objects (indigo + ultramarine) on flat ink-black and off-white grounds, editorial serif + variable sans, acid yellow kept for the brand mark | the ZAPS launchpad ad, 2026-10 |
+
+## How a style is used
+
+- `MINDSET.md` links to `STYLE.md` and says it wins on every look question.
+- The **element agent** pastes the style's image block above every element
+  prompt. This is what keeps every object in one family.
+- The **style frames** (G5) prove the style on real screens before anything
+  moves.
+- Builders take colours, fonts and type sizes only from `STYLE.md` (via
+  `src/lib.tsx`), never invent new ones.
+- Reviewers judge "on style" against `STYLE.md` and the approved style frames.
+
+## What a good style file has
+
+1. A name and a one-line feel ("printed, tactile, calm, a little dry").
+2. Palette as hex with a job for each colour, and which colour is reserved
+   for the brand mark.
+3. Fonts with files or Google Fonts names, axes, and the type scale (display,
+   line, minimum readable size).
+4. The image style block: medium, inks as hex, texture, silhouette, banned
+   things, framing, background. One block, pasted unchanged above every
+   subject.
+5. Texture rules: where texture may live and where it may not.
+6. Motion feel: the default curves for calm, tense and impact moments, and
+   how fast the camera may move.
+7. Sound feel: the palette of the music and SFX.
+8. Two or three reference images or films, with what to take from each.

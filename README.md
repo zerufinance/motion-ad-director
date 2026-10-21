@@ -30,22 +30,28 @@ Ask for the film:
 > Make a 30-second launch film for our budgeting app, motion design, no
 > voice-over, for X and Reels.
 
-Claude loads the skill and walks you through the gates:
+Claude loads the skill and walks you through the gates. Each gate is a page
+you open, and it asks you what to pick before going on:
 
+0. **Style.** Pick a preset from `styles/` (the first is `riso-indigo`) or
+   describe a new look. It is written to `STYLE.md` and can be saved as a
+   new preset.
 1. **Brief.** It writes `MINDSET.md` from your words.
-2. **Research.** An agent studies real type-led ads and writes the technique
-   library for your film. You pick the techniques.
-3. **Storyboard.** A page with one sketched card per screen and options for
-   every open decision. You pick.
-4. **Element prompts.** A page with one prompt per object, at the image
-   model's native sizes. You generate the images and send them back.
-5. **Keying.** The images become clean transparent PNGs.
-6. **Style frames.** 3 to 5 stills at final quality. You approve the look.
-7. **Test shot.** One animated shot. You approve the motion.
-8. **Full build.** A workflow runs the story critics, motion director,
-   builders, sound designer, editor and a 5-lens review panel with a fix loop.
-
-Nothing builds before you have seen it.
+2. **Story.** A story writer drafts the beats as pictures with few words,
+   three critics judge them, and you revise together until you say the story
+   is final. Nothing visual is made before that.
+3. **Research.** Only for a new style: an agent extends the technique library.
+4. **Storyboard.** One sketched card per screen, with options for open
+   decisions.
+5. **Element kit.** The element agent lists every object, writes one prompt
+   per object in the film's style, and gives you a prompt sheet. You run the
+   prompts in ChatGPT and drop the images in a folder; it keys them and shows
+   you the contact sheet.
+6. **Style frames.** 3 to 5 stills at final quality.
+7. **Test shot.** One animated shot.
+8. **Full build.** A workflow runs the motion director, builders, sound
+   designer, editor and a review panel with a fix loop. Builders ask the
+   element agent for any new object; you get one prompt sheet per batch.
 
 ## What is inside
 
@@ -55,13 +61,16 @@ Nothing builds before you have seen it.
 | `references/motion-language.md` | 20 text techniques, 12 transitions, 12 curves with spring and bezier numbers, camera, pacing, asset motion |
 | `references/mindset-template.md` | the brief every agent reads first |
 | `references/agent-prompts.md` | prompts for every role |
-| `references/element-prompts.md` | style block, prompt recipe, sizes, keying |
+| `styles/` | style presets and the template for a new one |
+| `references/story-gate.md` | the story loop and what a good beat list looks like |
+| `references/element-agent.md` | the element agent: registry, prompt sheet, requests, stand-ins |
+| `references/element-prompts.md` | prompt recipe, sizes, keying |
 | `references/lessons.md` | what went wrong on the first film and the rule for each |
 | `references/zaps-example.md` | the worked example |
 | `templates/workflow.js` | the full-build workflow; paths and film settings come in through `args` |
 | `templates/storyboard/` | storyboard and element prompt sheet generator (`python3 -I build.py`) |
 | `templates/key_elements.py` | green and white keying for generated images |
-| `templates/remotion/` | Remotion starter: `lib.tsx`, style frames, `core/curves.ts`, measuring tools |
+| `templates/remotion/` | Remotion starter, the full shared core (`src/core/`, `CORE.md`) and measuring tools |
 
 ## Needs
 
@@ -70,10 +79,3 @@ Nothing builds before you have seen it.
 - Python 3 with numpy, pillow and scipy for keying.
 - ffmpeg for review sheets and loudness checks.
 - An image model you can run by hand for the elements.
-
-## Not done yet
-
-The shared motion core (`src/core/` camera, type components, elements,
-transitions, Master) is not packaged yet. Only `curves.ts` is. The foundation
-engineer prompt in `references/agent-prompts.md` lists what it must contain,
-and the workflow builds it for each film.

@@ -87,12 +87,9 @@ Element ids: [E01 name, E02 name, ...]
 
 ## Look
 
-- Palette: [ink hex], [paper hex], [ink A hex], [ink B hex], [accent hex]
-  (brand mark only), muted text [hex] on light / [hex] on dark.
-- Type: [display face and axes], [sans and axes], [mono for numbers]. Files in
-  `remotion/public/fonts/`, loaded by `lib.tsx`.
-- Style frames [ids] are the approved look. Keep their type sizes, colours and
-  element treatment.
+The look lives in `STYLE.md` (palette, fonts, image style block, texture,
+motion feel, sound feel). It wins on every look question. Style frames [ids]
+are the approved look; keep their type sizes, colours and element treatment.
 
 ## Facts discipline
 

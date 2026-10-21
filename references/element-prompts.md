@@ -4,6 +4,10 @@ The objects in the film (a stopwatch, a hand, a coin) are generated images, not
 code drawings. Code-drawn placeholder objects were rejected next to real type.
 Code builds only type, flat soft shapes, dots, tiles, lines and charts.
 
+Only the element agent uses this file (`element-agent.md`). The style block
+for a film is the one in its `STYLE.md`; the block below is the riso-indigo
+preset, kept here as the worked example.
+
 ## The flow
 
 1. The storyboard names every element with an id (E01...), its screens, its
