@@ -53,6 +53,11 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   freeze.
 - **Readable pace.** Every line holds long enough to read, max(10, 6 × words)
   frames after it lands, plus at most one beat. Faster film, not faster moves.
+- **Fonts are chosen for the feeling.** Each type scene picks its typeface
+  for the emotion it should cause (loud and chaotic, cold and serious, calm and
+  premium, playful). The brand's app fonts are not required; colour and
+  rhythm keep it on brand. Show a type specimen page per film and let the user
+  pick (`styles/README.md`, "Type by emotion").
 - **Nothing small.** About 64 px font size on 1920×1080 for anything meant to
   be read. Headlines big.
 - **One continuous music piece.** One tempo, one key, one sound palette, from

@@ -49,3 +49,22 @@ stretching the contrast (2nd to 98th percentile, gamma 0.75). The ZAPS
 Activity Markets teaser moved its indigo riso avatars, hand and coin to
 gold-noir this way; they read as gold print, flatter than freshly generated
 gold-lit objects. Offer both: recolour (instant) or regenerate (closer).
+
+## Type by emotion
+
+A style's fonts are a starting point, not a rule. Type scenes choose their
+typeface for the feeling the beat should cause, the way a film title designer
+would, and may use fonts the brand's app never uses:
+
+| feeling | reach for | examples (Google Fonts, OFL) |
+|---|---|---|
+| loud, chaotic, hype, meme | fat display, rounded or blocky, tight | Dela Gothic One, Bowlby One, Rubik Mono One, Bagel Fat One |
+| cold, serious, the bad news | condensed grotesk, all caps, tight | Anton, Bebas Neue, Archivo Black |
+| deadpan, sarcastic, a receipt | mono | Space Mono, JetBrains Mono, IBM Plex Mono |
+| calm, premium, a new place | high-contrast or italic serif | Instrument Serif, Fraunces, Playfair Display |
+| confident, forward, product | wide geometric | Unbounded, Syne, Clash-like wides |
+
+Keep it to two or three faces per film so it still reads as one voice, and let
+the change of face carry the story (for example: loud meme type for the
+problem, a calm serif once the new idea arrives). Make a specimen page with
+the film's real lines set in two or three candidates per beat, and ask.

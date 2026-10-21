@@ -52,3 +52,7 @@ nothing touching the edges, no ground shadow. Transparent background.
 ## References
 
 - {image or film}: {what to take from it}.
+
+## Type by emotion
+
+Per type scene: the feeling, the face, why (see `styles/README.md`).
