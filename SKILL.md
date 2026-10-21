@@ -31,6 +31,15 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   sees the proof.
 - **Open on the real world.** The first seconds say what world this is, in the
   audience's own words and names, so nobody wonders what the film is about.
+- **Type scenes and element scenes, both.** A film of moving objects alone
+  confuses; a film of words alone is a slideshow. Every film mixes element
+  scenes, kinetic type scenes (the words ARE the picture) and hybrids, with
+  designed hand-offs both ways (element → type, type → element). The creative
+  director picks the mix by how new the idea is (`references/scene-types.md`).
+- **Shown plainly, for a first-time viewer.** `MINDSET.md` names one real
+  person in the audience and what they already know. They see the film from
+  scratch and will not work to decode it: show the thing itself and say new
+  ideas in words. Almost nothing is a metaphor.
 - **Motion graphics, not a slideshow.** Type comes in with a designed entrance.
   Letters change shape, colour, copy themselves, leave trails. The background
   colour can flip.
@@ -65,14 +74,16 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 | gate | what you make | what you ask the user |
 |---|---|---|
 | G0 Style | Ask: pick a preset from `styles/` or describe a new style. Write `STYLE.md` in the film folder (from the preset, or from `styles/_template.md` with the user's words). Ask the image mode too (section 4) and write it into `MINDSET.md`. | Is this the look? Save it as a new preset? Who makes the images? |
-| G1 Brief | `MINDSET.md` from `references/mindset-template.md`: the client's words, audience, platforms, length, the product's one-line idea, research sources, machine limits. It links `STYLE.md`. | Does the brief read like you? |
-| G2 Story | The story loop in `references/story-gate.md`: beat list → 3 story critics → creative director → page for the user → repeat with their notes → `SCRIPT-LOCK.md`. | Pick the open options; is the story final? |
+| G1 Brief | `MINDSET.md` from `references/mindset-template.md`: the client's words, the first-time viewer (one real person in the audience: what they know, what they do not), platforms, length, the product's one-line idea, research sources, machine limits. It links `STYLE.md`. Ask: voice-over or not (`references/voiceover.md`). | Does the brief read like you? Who exactly is watching? Voice-over? |
+| G2 Story | The story loop in `references/story-gate.md`: beat list (with a scene type per beat and, if on, a voice line) → 3 story critics → creative director → page for the user → repeat with their notes → `SCRIPT-LOCK.md`. | Pick the open options; is the story final? |
+| G2.5 Voice | Only with a voice-over: record the locked lines with Kokoro (`templates/vo.py`), 3 voices on the hook line first, transcribe every line and compare it with its text. The line lengths set the beat lengths. | Which voice? |
 | G3 Motion research | Only if the style is new or the user asks: a research agent extends `references/motion-language.md` for this film and grabs reference frames into `refs/`. | The techniques the film is built on |
 | G4 Storyboard | An SVG storyboard page (`templates/storyboard/`): one card per screen with the picture, words, motion, curves, transition, sound, and the elements it uses. Open decisions show 2 or 3 options. | Picks for every option |
 | G5 Element kit | The element agent (`references/element-agent.md`) turns the storyboard into `ELEMENTS.json` and the prompts, then makes the images in the film's image mode (it generates them itself, or the user runs the prompt sheet), keys them and publishes the contact sheet. | Anything to redo? |
 | G6 Style frames | 3 to 5 stills at final quality of the most different screens (`templates/remotion/src/StyleFrames.tsx`). | Type sizes, colours, element treatment |
 | G7 Test shot | One shot fully animated, with sound if possible (the hook). | The motion feel |
 | G8 Full build | The orchestration workflow (`templates/workflow.js`): motion plan, foundation, shot builders, element requests, sound, editor, review panel, fix loop, finishing. | The cut, then the final |
+| G9 First-time viewer pass | Before the final: one agent plays the first-time viewer from `MINDSET.md`, watches the cut from scratch (muted, then with sound) and says in plain words what each beat meant and what the film is selling. Any beat they get wrong or would not bother to decode is a blocker. | Ship it? |
 
 Rules for the gates:
 - **The story is signed off before anything visual is made.** If the user
@@ -91,8 +102,9 @@ Rules for the gates:
 |---|---|---|
 | Director (you) | style, brief, gates, prompts, publishing pages, routing | |
 | Story writer | the beat list from the brief: picture, words, job, length per beat | high |
-| Story critics (3) | the story only: screenwriter, a know-nothing member of the audience watching muted, strategist and claims reviewer | default |
-| Creative director | takes or rejects each critique with a reason; writes the revised beat list and finally `SCRIPT-LOCK.md` | high |
+| Story critics (3) | the story only: screenwriter, the first-time viewer from `MINDSET.md` seeing it from scratch, strategist and claims reviewer | default |
+| Creative director | takes or rejects each critique with a reason; decides the scene type of every beat (element, type, hybrid) and every hand-off (`references/scene-types.md`); writes the revised beat list and finally `SCRIPT-LOCK.md` | high |
+| Voice producer | only with a voice-over: records, transcribes and checks every line (`references/voiceover.md`) | default |
 | Motion researcher | only for a new style: studies real ads, measures cuts and holds, extends the technique library | default |
 | **Element agent** | owns every generated image: the registry, prompts in the film's style, the prompt sheet, keying, picks, stand-ins, the contact sheet, and requests from other agents | default |
 | Motion director | turns the locked script into a frame-exact `MOTION-PLAN.md` and `SHOTS.json`, with the focal point planned for every beat and cut | high |
@@ -201,7 +213,8 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 | lens | asks |
 |---|---|
 | Eye path and motion | one focal point at a time, centre third, carried across every cut; every move on a designed curve; nothing too fast to see; any unmotivated blur, dead hold or slideshow moment; freezedetect finds no freeze |
-| Story muted | a viewer who knows nothing about the subject, sound off, on a phone: what did each beat say in plain words? Flags anything that needs reading, thinking, a number, or insider knowledge, and any screen over 4 words |
+| First-time viewer | the person named in `MINDSET.md`, seeing it from scratch, muted and then with sound: what did each beat say in plain words? Flags anything that needs decoding, any metaphor, a number, or insider knowledge they do not have, and any screen over 4 words |
+| Type scenes | are there kinetic type scenes where the idea is new, with designed hand-offs both ways; does the type move (A techniques), not just sit under the picture |
 | Type | legible at full size and 390px, 64 px minimum, hierarchy, collisions, contrast, frames empty or cluttered |
 | Sound | the music never stops or switches; hits within 1 frame of their picture events; -14 LUFS, true peak at or under -1 dBTP; the set piece is the loudest moment |
 
@@ -209,6 +222,8 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 
 - Put data, citations, handles or source lines on screen in an ad.
 - Put more than 4 words on one screen.
+- Build a film from element animation alone, with words only as small captions.
+- Rely on a metaphor the first-time viewer would have to decode.
 - Start building before the user signs off the story.
 - Let any agent other than the element agent make or place an image.
 - Draw placeholder objects in code and ship them.
@@ -229,6 +244,8 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 
 - `styles/`: style presets (`riso-indigo.md`), `_template.md` for a new one, `README.md`.
 - `references/story-gate.md`: the story loop and what a good beat list looks like.
+- `references/scene-types.md`: element, type and hybrid scenes, hand-offs both ways, the first-time viewer.
+- `references/voiceover.md`: the optional voice-over: writing, Kokoro recording, transcription check, mix.
 - `references/element-agent.md`: the element agent's contract, registry, request protocol.
 - `references/element-prompts.md`: prompt recipe, sizes, keying, checks.
 - `references/motion-language.md`: techniques, transitions, curves with numbers, camera, pacing, assets, do-not list.
@@ -239,5 +256,6 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 - `templates/workflow.js`: the G8 orchestration script, paths and film settings via `args`.
 - `templates/storyboard/`: storyboard, story page and element sheet generator.
 - `templates/key_elements.py`: green and white keying.
+- `templates/vo.py`: records voice lines with Kokoro and writes their lengths.
 - `templates/chatgpt-image.cjs`: sends one prompt to the logged-in ChatGPT browser and saves the image.
 - `templates/remotion/`: Remotion starter and the full shared core from the example film (`src/core/`, `CORE.md`): curves, camera, type, elements, transitions, focus, beat grid, handoffs, Master.

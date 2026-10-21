@@ -10,14 +10,16 @@ was still moving.
 
 1. **Draft.** The story writer turns the brief into a beat list: one row per
    screen with what we SEE (the picture), the words on screen (at most 4), the
-   story job of the beat, and the rough length in seconds. No motion detail,
+   scene type (element, type or hybrid, `scene-types.md`), the voice line if
+   the film has a voice-over, the story job of the beat, and the rough length
+   in seconds. No motion detail,
    no curves, no frame numbers yet.
 2. **Critique.** Three critics read it in parallel and judge the story only,
    never the look:
    - a screenwriter (setup, escalation, turn, payoff; one protagonist);
-   - a member of the target audience, written as someone who knows almost
-     nothing about the subject, watching muted on a phone ("would I get this
-     half asleep?");
+   - the first-time viewer named in `MINDSET.md`, who knows only what that
+     person already knows and sees it from scratch ("would I get this with
+     no effort? what does each beat mean to me?");
    - a strategist and claims reviewer (does it set up the brand without
      overpromising).
 3. **Revise.** The creative director takes or rejects each critique and says
@@ -32,6 +34,12 @@ was still moving.
    running build until they sign off again.
 
 ## What a good beat list looks like
+
+- **Plain, not clever.** Show the thing itself and name it. The viewer will
+  not decode a metaphor or a random animation. Almost nothing is a metaphor.
+- **Type where the idea is new.** Every new idea or new word gets a type
+  scene that says it plainly. Element and type scenes alternate, with
+  designed hand-offs (`scene-types.md`).
 
 - **Pictures carry the story.** Each beat is a small visual gag built from
   objects and a hero, and the words only name what the picture shows.

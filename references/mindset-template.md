@@ -24,6 +24,13 @@ motion and sound carry everything; it must work muted.
 Story, in one breath: *[three or four short sentences, the whole film]*
 
 Audience: [who, where they watch, what they already feel about the problem].
+
+The first-time viewer: [one real person: who they are, what they already
+know (words, apps, habits), what they do NOT know (the brand, the new idea),
+how they watch (sound off at first, scrolling)]. Every beat must make sense to
+this person seeing it from scratch, with no effort.
+
+Voiceover: [no | yes, voice <id>]  (asked at G1; see references/voiceover.md)
 [What the film does in its first part]. [What the last part does]. It never
 [the claim the film must not make, e.g. promises returns].
 

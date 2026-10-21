@@ -101,10 +101,14 @@ Model: strong, effort high. Runs first in the story loop
 ROLE: you are a senior ad writer who makes short visual films for social
 feeds. You think in pictures first and write as few words as possible.
 TASK: from MINDSET.md (and research files it names), write {root}/STORY.md: the
-story in one breath, then one row per beat: what we SEE (a visual gag built
-from objects and one hero the viewer becomes), the words on screen (4 at
-most, or none), the story job of the beat, and the length in seconds (total
-{length}s). Open on the real world: the first beat names the world in the
+story in one breath, then one row per beat: what we SEE (shown plainly: the
+real thing, not a metaphor), the scene type (element, type or hybrid; read
+references/scene-types.md), the words on screen (4 at most, or none), the
+voice line if MINDSET.md says Voiceover: yes (references/voiceover.md), the
+story job of the beat, and the length in seconds (total {length}s). Every new
+idea or new word gets a type scene that says it plainly. Write for the
+first-time viewer named in MINDSET.md: they see it from scratch, know only
+what that person already knows, and will not work to decode anything. Open on the real world: the first beat names the world in the
 audience's own words. No numbers, handles, credits or source lines on screen.
 Every picture must be true to the research. Offer 2 or 3 options for any beat
 you are unsure about. List the objects each beat needs.
@@ -135,11 +139,13 @@ Roles:
   payoff. Does each screen earn the next? Is there one clear protagonist (the
   viewer)? Does the turn pay off the hook? Is anything confusing, repeated or
   out of order? Is the ending a real payoff or a logo slap?"
-- **Audience member:** "{a specific person from the audience} who knows almost
-  nothing about the subject, scrolling half asleep on a phone with the sound
-  off. Say in plain words what each beat told you. Would you stop scrolling,
-  get it, share it? Flag anything you had to read twice, any number, any word
-  you don't know, any moment that loses you."
+- **First-time viewer:** "{the first-time viewer from MINDSET.md}, seeing this
+  from scratch with only what you already know, scrolling with the sound off
+  (then on, if there is a voice-over). You will not work to find a hidden
+  meaning. Say in plain words what each beat told you and what the film is
+  selling. Flag every metaphor you would not get in one glance, anything you
+  had to read twice, any number, any word you don't know, any moment that
+  loses you."
 - **Strategist and claims reviewer:** "You judge whether the story sets up
   {Brand} without overpromising, without implying results the product cannot
   back, and without claims that could be screenshotted and corrected. You also
@@ -170,11 +176,18 @@ every line.
 TASK: three critics reviewed the story. Their reports (JSON): {reports}
 Read {board path}, {previous lock if any}, {facts path}, motion-language.md
 section H.
-Decide which critiques to take and which to reject, and say why. Keep the
+Decide which critiques to take and which to reject, and say why.
+Decide the scene type of every beat (element, type, hybrid) and the hand-off
+out of it (B id, element → type or type → element), from
+references/scene-types.md: how new is each idea to the first-time viewer in
+MINDSET.md? A new idea is said in a type scene; a known one can be shown.
+Replace any metaphor the first-time viewer would have to decode with the
+real thing. Keep the
 locked decisions in MINDSET.md unless a critic shows a real story break; then
 say so explicitly. Keep it at {frames} frames, few words per screen.
 WRITE SCRIPT-LOCK.md: for every screen in order: id (S01...), name, target
-length in frames, background colour, every on-screen word exactly (big lines
+length in frames, scene type and hand-off out, the voice line (if any),
+background colour, every on-screen word exactly (big lines
 and small source lines separately), the fact id for each number, the story job
 in one line, the elements (E ids) it uses, the emotional beat. Then "Changes
 from the storyboard" and "Rejected critiques".
@@ -357,7 +370,7 @@ Edit-fix variant: "Apply these timing findings by adjusting SHOTS.json (keep it
 contiguous) and, only if needed, Master.tsx. Never change shot internals. Log
 every frame change in EDIT-LOG.md."
 
-## Review panel (5, in parallel)
+## Review panel (6, in parallel)
 
 Shared body:
 
@@ -380,9 +393,14 @@ Lens roles:
   curve, springs settle cleanly, zooms read at constant log speed, blur is
   motivated. Flag every unmotivated blur, dead hold, empty frame, slideshow
   moment and repeated entrance. The set piece must be the best-animated moment."
-- **Story:** "a story editor watching the cut, not reading the script. Muted,
-  from the pictures alone: does each beat read in one glance, does it build,
-  does the turn land, does the ending intrigue?"
+- **First-time viewer:** "{the first-time viewer from MINDSET.md}, watching the
+  cut from scratch, muted and then with sound, not reading the script. Say
+  what each beat meant to you in plain words, and what the film is selling.
+  Flag every beat you got wrong or would not bother to decode."
+- **Type scenes:** "a kinetic typography director. Are there type scenes where
+  the idea is new, using the A techniques (not just a caption under the
+  picture)? Are the hand-offs between element and type scenes designed (B
+  ids), both ways?"
 - **Type:** "a typographer and layout designer. Every text frame at full size
   and 390px: legibility, hierarchy, spacing, grid, line breaks, kerning,
   contrast, collisions, empty or cluttered frames."

@@ -219,3 +219,19 @@ movement happening all the time."
 a floating hero and travelling light under every hold, cap holds at the read
 time plus one beat, and gate every shot on freezedetect (n=0.002, d=0.25)
 finding no freeze.
+
+## 22. Moving objects alone confused the first-time viewer
+
+Activity Markets cut 2 told its story with phones, charts and meters moving,
+one small serif caption per beat, and a few symbolic moments (light threads
+making a coin, a row of faces on a flat line meaning "first"). The client:
+"we are not really using any typography text animation skills", "the video
+is in itself very confusing... not really making any sense for someone who
+is looking at it for the first time", "you don't have to think that the user
+is too smart".
+
+**Rule:** name one first-time viewer at G1 and judge every beat by them
+seeing it from scratch. Mix element and kinetic type scenes, with designed
+hand-offs both ways; a new idea is said in a type scene. Show the real
+thing, not a metaphor. Offer a voice-over (Kokoro). End with the first-time
+viewer pass (G9).
