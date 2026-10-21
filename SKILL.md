@@ -245,6 +245,9 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 - Park bright shapes in the corners; they steal the eye from the hero.
 - Stop, switch or cut the music to silence.
 - Let the brand's accent colour appear anywhere but the brand mark.
+- Redraw the brand's logo. Find the real one (the app's code or brand files),
+  copy its path, colour, font and spacing exactly into `MINDSET.md` at G1,
+  and only animate it.
 - Mux generated voice-over without transcribing it; TTS adds invented words.
 - Run two renders at once on a small machine.
 
