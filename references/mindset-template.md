@@ -36,25 +36,24 @@ Platforms: [master format, e.g. X 16:9 1920x1080, 24fps, 1440 frames].
 
 The client's direction, condensed but faithful:
 
-- **It is a motion-graphics ad, not a slideshow.** Minimal, very visual
-  screens. Type comes in with a designed entrance, slow and steady or fast.
-  The background colour can flip.
-- **Typography is creative art, not captions.** Letters change shape, colour,
-  copy themselves, trail, split, stretch. Few words, short lines.
-- **Pacing matters most.** Fast cuts, zooms on details, holds. Designed
-  transitions between sections; a plain cut when it is the choice.
-- **Generated transparent PNG elements fill the frames.** They enter from any
-  side, hover, travel on curves. Soft odd shapes drift in. Frames never look
-  empty.
+- **Pictures tell the story.** Each beat is a small visual gag built from
+  generated objects and one hero the viewer becomes. At most 4 words on
+  screen, one line per beat. The viewer may be half asleep, sound off.
+- **A story, not a list.** Research and posts show the scale of the problem;
+  the film follows one person through it.
+- **No data or citations on screen.** It is an ad, not a research paper.
+- **Open on the real world.** Name the world in the audience's own words.
+- **One focal point at a time** in the centre third, carried across cuts.
+- **Readable pace, nothing small.** Nothing too fast to see; about 64 px
+  minimum for anything read.
+- **One continuous music piece** on a beat grid; it never stops or switches.
+- **It is motion graphics, not a slideshow.** Designed type entrances,
+  background flips, designed transitions mixed with cuts.
 - **Every motion follows a designed curve.** Tense = high frequency, sharp
-  compressed peaks. Calm = rounded. Damping chosen per moment. Every element,
-  every line of type, every camera move.
+  peaks. Calm = rounded. Damping chosen per moment.
 - **Texture on elements only**, never on the background or inside text.
 - **Figures are rigged**: separate parts rotating around anchor points.
-- **Blur only when motivated**: motion blur on fast movement, depth of field
-  that changes during a camera move. Never a still object sitting blurred.
-- **Subtle and premium.** Pleasing to the eye, smooth, great sound, correct
-  data.
+- **Blur only when motivated.**
 - [Anything else they said, quoted, dated.]
 
 Latest notes ([date]):
@@ -72,13 +71,15 @@ Latest notes ([date]):
 
 | what | path |
 |---|---|
+| Style (wins on every look question) | `STYLE.md` |
+| Locked story (signed off by the client) | `SCRIPT-LOCK.md` |
 | Storyboard data | `storyboard/board.py` and the published page |
 | Motion language | `motion-language.md` |
 | Reference frames | `refs/` |
-| Facts (the ONLY allowed source of numbers) | `[path]` |
+| Research and facts (the truth under the story; not shown on screen in an ad) | `[path]` |
 | Real screenshots to show as-is | `[path]` |
+| Element registry (owned by the element agent) | `ELEMENTS.json`, `ELEMENT-REQUESTS.json` |
 | Generated elements, keyed PNGs | `elements/keyed/` and `remotion/public/el/` |
-| Element names and intended motion | `storyboard/board.py` (ELEMENTS) |
 | Style frames (approved look) and their code | `style-frames/*.png`, `remotion/src/StyleFrames.tsx`, `remotion/src/lib.tsx` |
 | Build project | `remotion/` (Remotion [version], React [version]) |
 | Writing rules for any on-screen word | `[path]` |
@@ -93,8 +94,9 @@ are the approved look; keep their type sizes, colours and element treatment.
 
 ## Facts discipline
 
-Every number and quote on screen comes from `[facts file]` with its caveats
-respected. [List the traps, e.g. two groups that must not be merged.] No
+Every picture must be true to `[facts file]`. In an ad no number or quote goes
+on screen; in an explainer that shows numbers, each one comes from that file
+with its caveats respected. [List the traps, e.g. two groups that must not be merged.] No
 private person's name, handle or face.
 
 ## Machine and repo rules
