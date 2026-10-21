@@ -44,8 +44,11 @@ The client's direction, condensed but faithful:
 - **No data or citations on screen.** It is an ad, not a research paper.
 - **Open on the real world.** Name the world in the audience's own words.
 - **One focal point at a time** in the centre third, carried across cuts.
-- **Readable pace, nothing small.** Nothing too fast to see; about 64 px
-  minimum for anything read.
+- **Something moves on every frame.** Holds keep the words still, never the
+  frame (camera drift, floating hero, travelling light). freezedetect
+  n=0.002 d=0.25 finds no freeze.
+- **Readable pace, nothing small.** Nothing too fast to see; holds no longer
+  than the read time plus one beat; about 64 px minimum for anything read.
 - **One continuous music piece** on a beat grid; it never stops or switches.
 - **It is motion graphics, not a slideshow.** Designed type entrances,
   background flips, designed transitions mixed with cuts.

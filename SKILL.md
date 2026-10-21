@@ -37,9 +37,13 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 - **One focal point at a time.** Keep it in the centre third. The first focus
   of a shot sits where the last one ended. When the focus must move, something
   travels there and carries the eye. Corners are framing, never information.
-- **Readable pace.** Every element settles and holds long enough to see:
-  max(10, 6 × words) frames after it lands, plus breathing room. Faster film,
-  not faster moves.
+- **Something moves on every frame.** A hold keeps the words still and
+  readable, never the frame: the camera drifts or pushes, the hero floats,
+  light and particles travel, the next thing is already arriving. Check it:
+  `ffmpeg -i shot.mp4 -vf freezedetect=n=0.002:d=0.25 -f null -` must find no
+  freeze.
+- **Readable pace.** Every line holds long enough to read, max(10, 6 × words)
+  frames after it lands, plus at most one beat. Faster film, not faster moves.
 - **Nothing small.** About 64 px font size on 1920×1080 for anything meant to
   be read. Headlines big.
 - **One continuous music piece.** One tempo, one key, one sound palette, from
@@ -189,7 +193,7 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 
 | lens | asks |
 |---|---|
-| Eye path and motion | one focal point at a time, centre third, carried across every cut; every move on a designed curve; nothing too fast to see; any unmotivated blur, dead hold or slideshow moment |
+| Eye path and motion | one focal point at a time, centre third, carried across every cut; every move on a designed curve; nothing too fast to see; any unmotivated blur, dead hold or slideshow moment; freezedetect finds no freeze |
 | Story muted | a viewer who knows nothing about the subject, sound off, on a phone: what did each beat say in plain words? Flags anything that needs reading, thinking, a number, or insider knowledge, and any screen over 4 words |
 | Type | legible at full size and 390px, 64 px minimum, hierarchy, collisions, contrast, frames empty or cluttered |
 | Sound | the music never stops or switches; hits within 1 frame of their picture events; -14 LUFS, true peak at or under -1 dBTP; the set piece is the loudest moment |
@@ -201,6 +205,7 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 - Start building before the user signs off the story.
 - Let any agent other than the element agent make or place an image.
 - Draw placeholder objects in code and ship them.
+- Let the frame sit still: a hold with nothing moving reads as "too slow".
 - Fade text in or out, or cross-dissolve between cards.
 - Use Remotion's default spring (100 / 10 / 1).
 - Give two lines in a row the same entrance.

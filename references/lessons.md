@@ -207,3 +207,15 @@ point and curve for each) fixed it in one pass.
 
 **Rule:** after two rounds without a real gain on one shot, stop routing
 review notes; write the beat spec and give it to one animator at high effort.
+
+## 21. A readable hold became a still frame
+
+The Activity Markets test shot obeyed the read-time rule and held every line,
+but nothing else moved during the holds. ffmpeg freezedetect found about 9.5
+of 13 seconds nearly frozen. The client: "this is too slow, we need some
+movement happening all the time."
+
+**Rule:** the words hold, the frame never does. Keep a camera drift or push,
+a floating hero and travelling light under every hold, cap holds at the read
+time plus one beat, and gate every shot on freezedetect (n=0.002, d=0.25)
+finding no freeze.
