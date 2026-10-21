@@ -69,10 +69,13 @@ The agent runs every prompt itself; nobody waits for the user.
    `playwright-core`; on this machine `NODE_PATH=<zaps-demo>/node_modules`).
    If it says LOGGED OUT, ask the user to log in in that window once, and use
    the manual path meanwhile.
-3. For each `prompted` element, one at a time (never in parallel; one browser):
-   `node templates/chatgpt-image.cjs "Create an image. <style block> Subject: <subject>" elements/inbox/<id>_<take>.png`
-   Each call opens a new chat, sends the prompt, waits up to 6 minutes for the
-   image and saves the full-size PNG (transparent when the prompt asks for it).
+3. Write every `prompted` element into one jobs file,
+   `[{"prompt": "Create an image. <style block> Subject: <subject>", "out": "elements/inbox/<id>_<take>.png"}]`,
+   and run `node templates/chatgpt-image.cjs --batch jobs.json`. It runs at
+   most 3 tabs at once (the user's limit; never run two batches at the same
+   time). Each job opens a new chat in its own tab, waits up to 6 minutes for
+   the image, saves the full-size PNG (transparent when the prompt asks for
+   it) and closes the tab. One image: `chatgpt-image.cjs "<prompt>" out.png`.
    On failure it saves `<out>.fail.png`, a screenshot of the page: look at it
    (rate limit, captcha, logged out) and fall back to manual for the rest.
 4. Then go on with the intake below (step 3 of the manual path).
