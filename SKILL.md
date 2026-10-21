@@ -113,9 +113,11 @@ Only the element agent writes image prompts, keys images or writes
 `references/element-agent.md`; the prompt recipe is
 `references/element-prompts.md`.
 
-- The image model is manual: the element agent writes the prompt sheet, the
-  user runs the prompts in one ChatGPT chat and drops the files in
-  `elements/inbox/`, and the agent does the rest.
+- The image model is ChatGPT, driven by the element agent through a separate,
+  logged-in Brave window (`templates/chatgpt-image.cjs`): it sends each prompt,
+  saves the PNG in `elements/inbox/` and keys it, with no wait on the user. If
+  the window is down or logged out, it falls back to the prompt sheet: the
+  user runs the prompts and drops the files in `elements/inbox/`.
 - Every prompt is the `STYLE.md` image block, unchanged, plus a subject line.
 - Requests from builders are automatic: no approval step. The builder gets a
   stand-in silhouette at the final file path at once and keeps working; the
@@ -232,4 +234,5 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 - `templates/workflow.js`: the G8 orchestration script, paths and film settings via `args`.
 - `templates/storyboard/`: storyboard, story page and element sheet generator.
 - `templates/key_elements.py`: green and white keying.
+- `templates/chatgpt-image.cjs`: sends one prompt to the logged-in ChatGPT browser and saves the image.
 - `templates/remotion/`: Remotion starter and the full shared core from the example film (`src/core/`, `CORE.md`): curves, camera, type, elements, transitions, focus, beat grid, handoffs, Master.

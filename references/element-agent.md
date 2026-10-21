@@ -53,7 +53,34 @@ element needs something the block forbids, it raises that with the director.
 
 ## How images get made
 
-The image model is **manual ChatGPT** by default:
+The image model is **ChatGPT, driven by the agent** when the ChatGPT browser
+is up, and manual otherwise.
+
+### Automatic: the ChatGPT browser
+
+A separate Brave window with its own profile (`~/.config/brave-chatgpt`),
+logged into the user's ChatGPT once, with remote control on 127.0.0.1:9333.
+The agent runs every prompt itself; nobody waits for the user.
+
+1. Check it is up: `curl -fsS http://127.0.0.1:9333/json/version`. If not,
+   start it:
+   `setsid nohup /opt/brave-bin/brave --user-data-dir=$HOME/.config/brave-chatgpt --remote-debugging-port=9333 --remote-debugging-address=127.0.0.1 --no-first-run https://chatgpt.com/ >/tmp/brave-chatgpt.log 2>&1 < /dev/null &`
+2. Check the login: `node templates/chatgpt-image.cjs --check` (needs
+   `playwright-core`; on this machine `NODE_PATH=<zaps-demo>/node_modules`).
+   If it says LOGGED OUT, ask the user to log in in that window once, and use
+   the manual path meanwhile.
+3. For each `prompted` element, one at a time (never in parallel; one browser):
+   `node templates/chatgpt-image.cjs "Create an image. <style block> Subject: <subject>" elements/inbox/<id>_<take>.png`
+   Each call opens a new chat, sends the prompt, waits up to 6 minutes for the
+   image and saves the full-size PNG (transparent when the prompt asks for it).
+   On failure it saves `<out>.fail.png`, a screenshot of the page: look at it
+   (rate limit, captcha, logged out) and fall back to manual for the rest.
+4. Then go on with the intake below (step 3 of the manual path).
+
+Never type the user's passwords anywhere and never log into their email. The
+plan has image limits; if ChatGPT refuses or limits, stop and say so.
+
+### Manual (fallback)
 
 1. The agent writes or updates `elements/prompts.html` (from
    `templates/storyboard/build.py`): one card per `prompted` element with the
@@ -69,8 +96,8 @@ The image model is **manual ChatGPT** by default:
 If a take fails the checks (wrong colour, text on it, cut at the edge, a
 face), the agent writes a corrected prompt on the next sheet and says why.
 
-Other models can be added later as an adapter: a function that takes a prompt,
-a size and an output path, and returns a file in `inbox/`. Everything after
+Other models plug in the same way as `chatgpt-image.cjs`: a command that takes
+a prompt and an output path and writes a file in `inbox/`. Everything after
 the inbox stays the same.
 
 ## How other agents ask
@@ -100,5 +127,7 @@ publishes one prompt sheet per batch, not one per element.
 - No letters, numbers or logos on any element. Words on screen come only from
   the script.
 - No faces on people or hands unless `STYLE.md` says otherwise.
-- One chat per film in ChatGPT, so the model keeps the style. If a take
+- Manual path: one chat per film in ChatGPT, so the model keeps the style.
+  The automatic path uses a new chat per image; the unchanged style block keeps
+  them in one family. If a take
   drifts, paste the first finished element back in as the style reference.
