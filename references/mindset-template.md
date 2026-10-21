@@ -95,6 +95,10 @@ The look lives in `STYLE.md` (palette, fonts, image style block, texture,
 motion feel, sound feel). It wins on every look question. Style frames [ids]
 are the approved look; keep their type sizes, colours and element treatment.
 
+Image mode: [chatgpt-browser | prompt-sheet]  (asked at G0; the element agent
+reads this line. chatgpt-browser = it generates images itself in the logged-in
+ChatGPT window, at most 3 tabs; prompt-sheet = the user runs the prompts.)
+
 ## Facts discipline
 
 Every picture must be true to `[facts file]`. In an ad no number or quote goes

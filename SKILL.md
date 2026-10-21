@@ -64,12 +64,12 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 
 | gate | what you make | what you ask the user |
 |---|---|---|
-| G0 Style | Ask: pick a preset from `styles/` or describe a new style. Write `STYLE.md` in the film folder (from the preset, or from `styles/_template.md` with the user's words). | Is this the look? Save it as a new preset? |
+| G0 Style | Ask: pick a preset from `styles/` or describe a new style. Write `STYLE.md` in the film folder (from the preset, or from `styles/_template.md` with the user's words). Ask the image mode too (section 4) and write it into `MINDSET.md`. | Is this the look? Save it as a new preset? Who makes the images? |
 | G1 Brief | `MINDSET.md` from `references/mindset-template.md`: the client's words, audience, platforms, length, the product's one-line idea, research sources, machine limits. It links `STYLE.md`. | Does the brief read like you? |
 | G2 Story | The story loop in `references/story-gate.md`: beat list → 3 story critics → creative director → page for the user → repeat with their notes → `SCRIPT-LOCK.md`. | Pick the open options; is the story final? |
 | G3 Motion research | Only if the style is new or the user asks: a research agent extends `references/motion-language.md` for this film and grabs reference frames into `refs/`. | The techniques the film is built on |
 | G4 Storyboard | An SVG storyboard page (`templates/storyboard/`): one card per screen with the picture, words, motion, curves, transition, sound, and the elements it uses. Open decisions show 2 or 3 options. | Picks for every option |
-| G5 Element kit | The element agent (`references/element-agent.md`) turns the storyboard into `ELEMENTS.json` and a prompt sheet page. The user generates the images; the agent keys them and publishes the contact sheet. | Run these prompts; anything to redo? |
+| G5 Element kit | The element agent (`references/element-agent.md`) turns the storyboard into `ELEMENTS.json` and the prompts, then makes the images in the film's image mode (it generates them itself, or the user runs the prompt sheet), keys them and publishes the contact sheet. | Anything to redo? |
 | G6 Style frames | 3 to 5 stills at final quality of the most different screens (`templates/remotion/src/StyleFrames.tsx`). | Type sizes, colours, element treatment |
 | G7 Test shot | One shot fully animated, with sound if possible (the hook). | The motion feel |
 | G8 Full build | The orchestration workflow (`templates/workflow.js`): motion plan, foundation, shot builders, element requests, sound, editor, review panel, fix loop, finishing. | The cut, then the final |
@@ -113,11 +113,16 @@ Only the element agent writes image prompts, keys images or writes
 `references/element-agent.md`; the prompt recipe is
 `references/element-prompts.md`.
 
-- The image model is ChatGPT, driven by the element agent through a separate,
-  logged-in Brave window (`templates/chatgpt-image.cjs`): it sends each prompt,
-  saves the PNG in `elements/inbox/` and keys it, with no wait on the user. If
-  the window is down or logged out, it falls back to the prompt sheet: the
-  user runs the prompts and drops the files in `elements/inbox/`.
+- **Image mode is a setting**, asked at G0 and written in `MINDSET.md` as
+  `Image mode: chatgpt-browser` or `Image mode: prompt-sheet`:
+  - `chatgpt-browser`: the element agent drives a separate Brave window logged
+    into the user's ChatGPT (`templates/chatgpt-image.cjs`, at most 3 tabs at
+    once): it sends each prompt, saves the PNG in `elements/inbox/` and keys
+    it, with no wait on the user. The user logs in once in that window.
+  - `prompt-sheet`: the element agent publishes the prompt sheet; the user runs
+    the prompts and drops the files in `elements/inbox/`.
+  If `chatgpt-browser` fails (window down, logged out, limit hit), the agent
+  says so and falls back to the prompt sheet for the rest.
 - Every prompt is the `STYLE.md` image block, unchanged, plus a subject line.
 - Requests from builders are automatic: no approval step. The builder gets a
   stand-in silhouette at the final file path at once and keeps working; the

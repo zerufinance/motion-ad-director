@@ -53,10 +53,12 @@ element needs something the block forbids, it raises that with the director.
 
 ## How images get made
 
-The image model is **ChatGPT, driven by the agent** when the ChatGPT browser
-is up, and manual otherwise.
+Read `Image mode:` in the film's `MINDSET.md` (asked at G0):
+`chatgpt-browser` = the automatic path below; `prompt-sheet` = the manual path.
+If the line is missing, ask the director. The automatic path falls back to
+manual when the browser fails.
 
-### Automatic: the ChatGPT browser
+### Automatic: the ChatGPT browser (`Image mode: chatgpt-browser`)
 
 A separate Brave window with its own profile (`~/.config/brave-chatgpt`),
 logged into the user's ChatGPT once, with remote control on 127.0.0.1:9333.
@@ -83,7 +85,7 @@ The agent runs every prompt itself; nobody waits for the user.
 Never type the user's passwords anywhere and never log into their email. The
 plan has image limits; if ChatGPT refuses or limits, stop and say so.
 
-### Manual (fallback)
+### Manual (`Image mode: prompt-sheet`, and the fallback)
 
 1. The agent writes or updates `elements/prompts.html` (from
    `templates/storyboard/build.py`): one card per `prompted` element with the
