@@ -74,6 +74,21 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 - **Blur only when motivated.** Motion blur on fast movement, or a focus
   change during a camera move.
 
+## Named styles (house looks)
+
+When the user names a style, or describes a film that matches one, load that preset at G0
+and skip the style questions.
+
+| say | preset | what you get |
+|---|---|---|
+| "launch-kinetic", "like the race film", "like the Base / Discover videos" | `styles/launch-kinetic.md` + `templates/launch-kinetic/` | ZAPS feature launch film, 15 to 40 s: huge wide type that moves, the real app UI rebuilt in code, ground flips, one tech-house track with the drop on the big idea |
+| "riso", "like the launchpad ad" | `styles/riso-indigo.md` | two-ink risograph objects, editorial serif |
+| "gold noir", "like the Activity Markets teaser" | `styles/gold-noir.md` | night black lit by gold, calm serif |
+
+A named style also fixes the flow and the text moves, not only the look. With launch-kinetic,
+write the beat list in its flow (section 1 of the preset) and give every line a move from its
+catalogue (section 4).
+
 ## 2. The gated process
 
 | gate | what you make | what you ask the user |
@@ -253,7 +268,8 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 
 ## Files
 
-- `styles/`: style presets (`riso-indigo.md`), `_template.md` for a new one, `README.md`.
+- `styles/`: style presets (`riso-indigo.md`, `gold-noir.md`, `launch-kinetic.md`), `_template.md` for a new one, `README.md`.
+- `templates/launch-kinetic/`: the full code of the launch-kinetic reference film (Remotion source, UI rebuild, mix script).
 - `references/story-gate.md`: the story loop and what a good beat list looks like.
 - `references/scene-types.md`: element, type and hybrid scenes, hand-offs both ways, the first-time viewer.
 - `references/voiceover.md`: the optional voice-over: writing, Kokoro recording, transcription check, mix.
