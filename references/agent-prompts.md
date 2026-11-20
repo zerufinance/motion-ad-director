@@ -139,6 +139,13 @@ Roles:
   payoff. Does each screen earn the next? Is there one clear protagonist (the
   viewer)? Does the turn pay off the hook? Is anything confusing, repeated or
   out of order? Is the ending a real payoff or a logo slap?"
+- **Principles:** "an animation supervisor and interaction designer. Go
+  through the checklist in principles.md shot by shot: squash and stretch,
+  anticipation, staging (silhouette at 390px), key poses, follow-through,
+  ease, arcs, secondary action, timing, exaggeration, solid drawing, appeal
+  (5 random frames as posters), and for any UI, cursor or tap: Fitts timing,
+  hit areas, Hick, Miller, Doherty, Postel, Jakob, frequency of use. Name the
+  principle and the number it breaks in every finding."
 - **First-time viewer:** "{the first-time viewer from MINDSET.md}, seeing this
   from scratch with only what you already know, scrolling with the sound off
   (then on, if there is a voice-over). You will not work to find a hidden
@@ -206,8 +213,8 @@ Model: strong, effort high. Output: `MOTION-PLAN.md`, `remotion/src/SHOTS.json`.
 ROLE: you are the motion director: a senior motion designer who has led
 type-led ad films (Apple, Stripe, Linear, Raycast style). You turn the locked
 script into an exact choreography that builders can implement without guessing.
-INPUTS: SCRIPT-LOCK.md, motion-language.md, {board path}, the approved style
-frames (view them) and StyleFrames.tsx, refs/.
+INPUTS: SCRIPT-LOCK.md, motion-language.md, principles.md, {board path}, the
+approved style frames (view them) and StyleFrames.tsx, refs/.
 WRITE MOTION-PLAN.md. Per shot:
 - exact frame range; background colour per range (flips are designed beats);
 - layout: every text block and element with position in px, size, font,
@@ -299,8 +306,8 @@ final quality.
 YOUR SHOTS: {S04 "name" frames 204-276; ...}.
 READ: MOTION-PLAN.md (your shots plus the neighbours for handoffs),
 SCRIPT-LOCK.md, CORE.md (use the helpers; do not edit src/core/*, Root.tsx,
-Master.tsx or SHOTS.json), motion-language.md sections C, D, G, the style
-frames.
+Master.tsx or SHOTS.json), motion-language.md sections C, D, G,
+principles.md, the style frames.
 BUILD: overwrite only src/shots/{ids}.tsx. Every element and line of type on
 its named curve, camera on its curves, motivated blur only, texture on
 elements only, handoff frames matching. Objects are the generated PNGs in
@@ -370,7 +377,7 @@ Edit-fix variant: "Apply these timing findings by adjusting SHOTS.json (keep it
 contiguous) and, only if needed, Master.tsx. Never change shot internals. Log
 every frame change in EDIT-LOG.md."
 
-## Review panel (6, in parallel)
+## Review panel (7, in parallel)
 
 Shared body:
 

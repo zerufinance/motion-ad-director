@@ -59,6 +59,7 @@ you open, and it asks you what to pick before going on:
 |---|---|
 | `SKILL.md` | the process, roles, prompt rules, loop logic, review lenses, do-not list |
 | `references/motion-language.md` | 20 text techniques, 12 transitions, 12 curves with spring and bezier numbers, camera, pacing, asset motion |
+| `references/principles.md` | the 12 animation principles and 8 UX laws (Fitts, Hick, Miller, Doherty, Postel, Jakob and more), each with a rule, a number and a review check |
 | `references/mindset-template.md` | the brief every agent reads first |
 | `references/agent-prompts.md` | prompts for every role |
 | `styles/` | style presets and the template for a new one |

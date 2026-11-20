@@ -73,6 +73,10 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 - **Figures are rigged.** Separate parts rotating around anchor points.
 - **Blur only when motivated.** Motion blur on fast movement, or a focus
   change during a camera move.
+- **The principles hold on every shot.** The 12 animation principles (squash
+  and stretch to appeal) and the UX laws for any UI, cursor or tap (Fitts,
+  hit areas, Hick, Miller, Doherty, Postel, Jakob, frequency of use), with
+  their numbers, are in `references/principles.md`.
 
 ## Named styles (house looks)
 
@@ -136,7 +140,7 @@ Rules for the gates:
 | Set-piece animator | the one shot the film is remembered for | high |
 | Sound designer | one continuous score plus SFX, composed in code, cues re-timed to the real picture events | high |
 | Editor | renders the master, muxes sound, makes contact sheets, owns pacing fixes | default |
-| Review panel | eye path and motion, story muted (the know-nothing viewer), type, sound | default |
+| Review panel | eye path and motion, principles, story muted (the know-nothing viewer), type, sound | default |
 | Finishing editor | final render, loudness, exports; refuses to run while an element is a stand-in | default |
 
 Prompt templates for every role are in `references/agent-prompts.md`.
@@ -239,6 +243,7 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 | First-time viewer | the person named in `MINDSET.md`, seeing it from scratch, muted and then with sound: what did each beat say in plain words? Flags anything that needs decoding, any metaphor, a number, or insider knowledge they do not have, and any screen over 4 words |
 | Type scenes | are there kinetic type scenes where the idea is new, with designed hand-offs both ways; does the type move (A techniques), not just sit under the picture |
 | Type | legible at full size and 390px, 64 px minimum, hierarchy, collisions, contrast, frames empty or cluttered |
+| Principles | the 20-item checklist in `references/principles.md`: squash keeps volume, wind-ups, silhouettes, follow-through, arcs, one secondary action, snappy timing, readable tap feedback, one light and lens, poster frames; for UI: measured cursor timing, hit areas, one decision per shot, answers within 10 frames, familiar patterns |
 | Sound | the music never stops or switches; hits within 1 frame of their picture events; -14 LUFS, true peak at or under -1 dBTP; the set piece is the loudest moment |
 
 ## 9. Do not
@@ -275,6 +280,7 @@ stays the same. Record every page link in `handoff/PAGES.txt`.
 - `references/voiceover.md`: the optional voice-over: writing, Kokoro recording, transcription check, mix.
 - `references/element-agent.md`: the element agent's contract, registry, request protocol.
 - `references/element-prompts.md`: prompt recipe, sizes, keying, checks.
+- `references/principles.md`: the 12 animation principles and 8 UX laws, each with its rule and number, plus the review checklist.
 - `references/motion-language.md`: techniques, transitions, curves with numbers, camera, pacing, assets, do-not list.
 - `references/mindset-template.md`: the brief every agent reads.
 - `references/agent-prompts.md`: prompts for every role.
