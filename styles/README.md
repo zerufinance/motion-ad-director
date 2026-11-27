@@ -14,6 +14,7 @@ likes it, save a copy here as a new preset.
 | `riso-indigo.md` | two-ink risograph objects (indigo + ultramarine) on flat ink-black and off-white grounds, editorial serif + variable sans, acid yellow kept for the brand mark | the ZAPS launchpad ad, 2026-10 |
 | `gold-noir.md` | night-black field lit by warm gold light (rims, thin chart lines, slow particles), calm cream serif, yellow kept for the brand mark | the ZAPS Activity Markets teaser, 2026-10 |
 | `launch-kinetic.md` | huge wide kinetic type on INK / indigo / blue ground flips, the real app UI rebuilt in code inside a browser window, tech-house drop, no label slabs; code in `templates/launch-kinetic/` | the ZAPS Base, Discover and zETH Race launch films, 2026-10/11 |
+| `ui-space-3d.md` | launch-kinetic moved into one dark 3D space: the real UI as glass slabs, the app's own things (coins, keycap, split-flap clock, face tokens, Level, $ACTIVITY tokens, candles, pixel card) as 3D objects, concept scene then app scene for every idea; no scenery | the ZAPS Spawnpad 3D film, 2026-11 |
 
 ## How a style is used
 

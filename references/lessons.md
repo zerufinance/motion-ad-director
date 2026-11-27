@@ -262,3 +262,22 @@ only one with an idea from the product and the only one that kept frames alive b
 **Rule:** the background is an idea from the product or the music, held to a 4 % luma budget
 (7 % on a hit), kept out from under the type, and moving in one direction. No decorative shapes.
 See `styles/launch-kinetic.md` section 7.
+
+## 25. 3D is a tool, not a world
+
+Asked for a "3D UI immersive" Spawnpad film, the director built a sea at dawn: glass water, a drop,
+lights for people, a rising tide for price, an island, a night sky of sparks. Three critics improved
+the story inside that world; nobody questioned the world. A first full cut rendered fine and was
+rejected: "not giving meme coin trading fast paced vibe at all … very mixed vibes … absolutely trash
+and unusable", "you are missing the core point, the purpose of video", "3D was just a tool to make
+the video look in the same space. We didn't have to create the tides and water and sunsets. It's not
+a beauty product advertisement."
+
+What went wrong: the world sold a mood instead of the product; the UI shrank to small slabs in the
+sky; nature, crypto UI and kinetic type fought in every frame; "a little slow" was read as calm, so
+the camera eased to a stop 22 times; the idea leaned on a metaphor (lights = people, tide = price);
+and no moving test with music was shown before the full build.
+
+**Rule:** in a 3D product film the app's own things are the 3D objects, in one brand-ground space
+(`styles/ui-space-3d.md`). Every idea runs concept scene → app scene. Match the product's energy.
+Show the client a moving storyboard, then a 10 s test shot with music, before building the film.

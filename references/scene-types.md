@@ -37,6 +37,16 @@ plain dissolve:
 
 Plan which way each cut goes in the storyboard, with its B id.
 
+## Concept → app pairs (product explainers, 3D or not)
+
+When a film explains how a product works, pair the scene types per idea: first a **concept scene**
+(element or hybrid: the idea shown with objects and one kinetic line), then an **app scene** (the
+real UI rebuilt in code: the click, and what the screen answers). The client's words: "first you show
+something visually, then you show it in the app: this is how it works, you click here. If something is
+conceptual, show it with 3D elements and motion graphics." The UI is never the limiting factor: a UI
+element may lift out of the screen to become the concept object (button → keycap, card → coin), and
+concept objects may fly back into the screen. `styles/ui-space-3d.md` section 1.
+
 ## How the creative director picks the mix
 
 Start from how hard the idea is for the first-time viewer named in

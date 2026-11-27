@@ -88,6 +88,7 @@ and skip the style questions.
 | "launch-kinetic", "like the race film", "like the Base / Discover videos" | `styles/launch-kinetic.md` + `templates/launch-kinetic/` | ZAPS feature launch film, 15 to 40 s: huge wide type that moves, the real app UI rebuilt in code, ground flips, one tech-house track with the drop on the big idea |
 | "riso", "like the launchpad ad" | `styles/riso-indigo.md` | two-ink risograph objects, editorial serif |
 | "gold noir", "like the Activity Markets teaser" | `styles/gold-noir.md` | night black lit by gold, calm serif |
+| "3D", "3D UI immersive", "ui-space-3d", "like the Spawnpad 3D film" | `styles/ui-space-3d.md` (on top of launch-kinetic) | the real UI and the app's own things as 3D objects in one dark space, one unbroken camera, every idea as a concept scene then an app scene; no scenery, ever |
 
 A named style also fixes the flow and the text moves, not only the look. With launch-kinetic,
 write the beat list in its flow (section 1 of the preset) and give every line a move from its
@@ -105,7 +106,7 @@ catalogue (section 4).
 | G4 Storyboard | An SVG storyboard page (`templates/storyboard/`): one card per screen with the picture, words, motion, curves, transition, sound, and the elements it uses. Open decisions show 2 or 3 options. | Picks for every option |
 | G5 Element kit | The element agent (`references/element-agent.md`) turns the storyboard into `ELEMENTS.json` and the prompts, then makes the images in the film's image mode (it generates them itself, or the user runs the prompt sheet), keys them and publishes the contact sheet. | Anything to redo? |
 | G6 Style frames | 3 to 5 stills at final quality of the most different screens (`templates/remotion/src/StyleFrames.tsx`). | Type sizes, colours, element treatment |
-| G7 Test shot | One shot fully animated, with sound if possible (the hook). | The motion feel |
+| G7 Test shot | One shot fully animated, with the music (the hook, or for 3D a concept → app hand-off, about 10 s). Never skip it: a film that passes every still can fail on feel in ten seconds (lessons 25). | The motion feel |
 | G8 Full build | The orchestration workflow (`templates/workflow.js`): motion plan, foundation, shot builders, element requests, sound, editor, review panel, fix loop, finishing. | The cut, then the final |
 | G9 First-time viewer pass | Before the final: one agent plays the first-time viewer from `MINDSET.md`, watches the cut from scratch (muted, then with sound) and says in plain words what each beat meant and what the film is selling. Any beat they get wrong or would not bother to decode is a blocker. | Ship it? |
 

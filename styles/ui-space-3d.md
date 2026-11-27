@@ -1,0 +1,118 @@
+# Style · ui-space-3d
+
+The product's own UI and the product's own things, made physical, in one dark 3D space. The camera
+never cuts: it flies from an idea shown as 3D objects straight into the real screen where you do it,
+and out again. Built on launch-kinetic (type, colours, curves, sound); this file only adds what 3D
+changes. Read `launch-kinetic.md` first.
+
+Say "ui-space-3d", "3D UI immersive", "like the Spawnpad 3D film", or any request for a 3D product
+film, and load this preset.
+
+## 0. What 3D is for (read this before anything)
+
+3D is a tool so every piece lives in one space and the camera can travel between them. It is not a
+world. No sea, sky, sunset, landscape, city, nature, orbs or metaphor scenery. The first 3D film was
+built as a sea at dawn with lights on the water and was rejected as "absolutely trash and unusable …
+it's not a beauty product advertisement" (lessons 25).
+
+- The ground is the brand ground (INK `#0E1116`, launch-kinetic's tape background at 4 %). Depth
+  comes from the objects, a soft vignette and depth of field, never from scenery.
+- The objects are the app's own things. Before inventing any 3D object, find the thing in the app
+  that does the same job and make that physical.
+- The energy is the product's. A meme-trading product gets meme-trading energy: beat-locked moves,
+  a fast track, things slamming and bursting. "A little slow" from the client means each idea gets
+  time to land, never calm pacing.
+
+## 1. The flow: concept, then app
+
+Every idea gets two scenes, in this order:
+
+1. **Concept scene.** The idea shown with 3D objects and motion graphics, plus one kinetic line
+   (≤ 4 words). The viewer gets it with no UI knowledge.
+2. **App scene.** The same idea in the real UI, rebuilt in code: this is where you click, this is
+   what you see. A cursor or tap does the action; the UI answers within 10 frames. No film line, or
+   the UI's own words.
+
+The camera carries the eye between them without a cut: it flies through the concept objects into the
+screen (the screen is a glass slab in the same space), or an element lifts out of the screen into a
+concept scene (the Launch button becomes a keycap, a preview card becomes a coin, a buy bursts into
+tokens). Open on a concept scene (the hook), end on the end card. Ideas that are pure UI (the live
+screen) may be a single app scene.
+
+Write the beat list with a `kind` column: concept / app / concept + app / end.
+
+## 2. The 3D element catalogue (ZAPS Spawnpad, extend per product)
+
+| app thing | 3D element | used for |
+|---|---|---|
+| a coin's art | thick metal coin, milled edge, the real meme art on its face | hook rain, the launched coin, background crowds |
+| the Launch button | a keycap with depth, label = the real button copy, presses on the beat | "one tap" |
+| the launch preview card | lifts off the form and becomes the coin | the launch payoff |
+| the rally clock | split-flap counter, digits flip | live, last minute, 0:00 |
+| a buyer's face | thick avatar token with its ring (amber = creator, violet = you) | crowds, landings |
+| a price | a chip on each token; the "All pay $…" pill as a solid capsule | same price |
+| the usual bonding curve | a staircase of price steps, faces paying more each step | the problem |
+| the rally Level | glass tank of violet dots; one surface, faces ride it | same price |
+| $ACTIVITY | violet diamond tokens bursting from the trade point, streaming to people | earning |
+| candles | green / red bars growing from the chart; the dashed "Rally price" line | it trades |
+| the share card | its stepped pixel circle built from cubes, row by row | launch yours |
+| UI screens | glass slabs with thickness, a soft top sheen, no glow | every app scene |
+| the bolt | extruded, volt, end card only | end |
+
+Rules: one light direction for everything; one material family per object type; volt yellow only on
+the end-card bolt; no glow on UI slabs; sparks/tokens start at the trade point, never at a face.
+
+## 3. Camera
+
+- One unbroken path, but it moves like the music: whips, fly-throughs and tilts that land on the
+  beat, with short holds (one beat) where a line or a number must be read. Never a chain of
+  full stops with ease-in-out on every key: that reads as slow and dead.
+- A move is fast in the middle and settles on a named curve (launch-kinetic C-curves); a hold still
+  drifts (≤ 1.6 px a frame on anything being read).
+- App scenes frame the slab whole and readable (UI copy ≥ 40 px, the number that matters ≥ 64 px).
+  A slab is fully in frame or out of frame, never cut by the edge.
+- Depth of field on concept scenes only when it isolates the focal object; app scenes stay sharp.
+
+## 4. Type in 3D
+
+launch-kinetic's type and move catalogue, placed as planes in the space: a line can sit in front of
+the objects, behind them (objects pass in front), or on a surface. One line at a time: the next line
+never enters while the last one's letters are still on screen. No mirrored copies of type, chips or
+UI (reflections were clutter in the first 3D film).
+
+## 5. Tech (what worked)
+
+- Remotion stays the clock. three.js draws the world **imperatively and synchronously per frame**
+  inside the composition (one `WebGLRenderer`, render on every `useCurrentFrame()`); `@remotion/three`
+  `ThreeCanvas` in 4.0.271 ran R3F's own loop and could be screenshotted before the canvas drew.
+- The real UI stays DOM (sharp text): place each React panel in 3D with a CSS `matrix3d` computed
+  from the three.js camera each frame, on top of the WebGL canvas. Plan shots so 3D objects never need
+  to pass in front of a DOM panel, or render that panel to a texture for that shot.
+- Everything is a pure function of the frame: seeded randoms, no clock, no state carried between
+  frames. Check: frame N rendered alone equals frame N in a full render.
+- GPU on a hybrid laptop (RTX + AMD): headless Chrome reaches the NVIDIA GPU only with
+  `__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only`
+  and `--gl=vulkan`; otherwise it falls back to the iGPU or SwiftShader. Log
+  `WEBGL_debug_renderer_info` once to prove it. Measured: about 0.2 s a frame at 1080p60.
+- Motion blur by sub-frames only on fast moves; bloom masked off the UI.
+- Reference code (sea film, rejected look but working engine: renderer, DOM-in-3D, coin model,
+  GPU setup): `zaps-video/spawnpad-launch/remotion/src/tide/` (`dom3d.tsx`, `frame.ts`, `coin.ts`,
+  `world.ts`, `CORE.md`).
+- AI video generation (Seedance, Kling, Veo) is not used for the world: a generated clip has its own
+  camera, can't show the real UI, and drifts between shots.
+
+## 6. Gates this style adds
+
+- **G4 storyboard is a moving page.** One scene per card with a Next button, each card a small CSS-3D
+  sketch with the real art and the real UI copy, plus kind / words / what we see. The client judges
+  the story and the feel there before any 3D is built.
+- **G7 test shot with music, shown to the client, before the full build.** About 10 s covering one
+  concept → app hand-off. Never build the whole film on stills alone: the sea film passed every still
+  and failed on feel in ten seconds of playback.
+- Review lens add-on: "Does this frame show the product or scenery?" Any frame where the product's
+  own things are not the subject is a blocker.
+
+## References
+
+- Spawnpad 3D storyboard v3 (concept → app), `zaps-video/spawnpad-3d/STORY.md`, `storyboard.html`.
+- Rejected: The Tide (`zaps-video/spawnpad-3d/TIDE-STORY-REJECTED.md`, `cuts/tide-pass1.mp4`).
