@@ -73,6 +73,14 @@ the end-card bolt; no glow on UI slabs; sparks/tokens start at the trade point, 
   A slab is fully in frame or out of frame, never cut by the edge.
 - Depth of field on concept scenes only when it isolates the focal object; app scenes stay sharp.
 
+## 3b. Crisp, never fogged
+
+The first test shot read as "very much fogged". The space is dark, not hazy: no scene fog, no milky
+bloom or veiling glare, no heavy vignette, no depth-of-field blur on UI slabs. Blacks are true INK,
+UI text is as crisp as the real app on a good screen. Depth comes from parallax, scale and one key
+light, not from haze. Bloom only on small bright things (a click flash, $ACTIVITY tokens), never
+over the frame.
+
 ## 4. Type in 3D
 
 launch-kinetic's type and move catalogue, placed as planes in the space: a line can sit in front of
