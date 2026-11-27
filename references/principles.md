@@ -173,6 +173,22 @@ The viewer wants to look at it.
   from memory after one viewing.
 - Appeal is also variety. Two lines in a row never share an entrance (G).
 
+### 12b. Confirm, transform, reveal (from the design-process skill, 6b)
+
+- **Confirm by transforming.** The thing that was tapped turns into the result (the Buy button's
+  press becomes the face joining the row; the Launch card becomes the coin). Never a pulse or a word.
+- **Grow the same element, never swap it.** When a small thing becomes a bigger one (a chip into a
+  panel, a coin into a screen), animate its own box to the new size so the eye never loses it. A fade
+  out plus a new thing fading in breaks the thread.
+- **Crossfade icons with a blur.** Old icon out with blur 4 px and scale .8, new one in from the same,
+  over 9–12 frames at 60 fps, in the same spot.
+- **Reveal with a mask.** A first entrance that deserves it (a hero number, a headline, a chart's first
+  draw) wipes in with a clip-path over 18–30 frames, ease-out. Rare.
+- **Stage the focus.** During a reveal or a transition cover, everything else is still, dimmed or
+  hidden. If everything is loud, nothing is.
+- **Origin awareness.** Things open from their trigger and close back into it; start from scale .95,
+  never 0.
+
 ---
 
 ## Part 2. UX laws

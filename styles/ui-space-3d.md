@@ -15,8 +15,10 @@ world. No sea, sky, sunset, landscape, city, nature, orbs or metaphor scenery. T
 built as a sea at dawn with lights on the water and was rejected as "absolutely trash and unusable …
 it's not a beauty product advertisement" (lessons 25).
 
-- The ground is the brand ground (INK `#0E1116`, launch-kinetic's tape background at 4 %). Depth
-  comes from the objects, a soft vignette and depth of field, never from scenery.
+- The ground is plain INK `#0E1116` with a soft vignette. No ticker-tape wall, no scattered coins,
+  no far-off tiny screens, no debris: the Spawnpad pass 1 read as "a lot of random random objects …
+  design wise extremely bad". Every object in frame is the subject or is carrying the eye to it.
+  Depth comes from the objects and parallax, never from scenery or background clutter.
 - The objects are the app's own things. Before inventing any 3D object, find the thing in the app
   that does the same job and make that physical.
 - The energy is the product's. A meme-trading product gets meme-trading energy: beat-locked moves,
@@ -57,7 +59,7 @@ Write the beat list with a `kind` column: concept / app / concept + app / end.
 | candles | green / red bars growing from the chart; the dashed "Rally price" line | it trades |
 | the share card | its stepped pixel circle built from cubes, row by row | launch yours |
 | UI screens | glass slabs with thickness, a soft top sheen, no glow | every app scene |
-| the bolt | extruded, volt, end card only | end |
+| the logo | the production logo copied exactly from the app code (path, font, tracking, gap), on clean INK; extrude only if the front silhouette still matches | end card |
 
 Rules: one light direction for everything; one material family per object type; volt yellow only on
 the end-card bolt; no glow on UI slabs; sparks/tokens start at the trade point, never at a face.
@@ -80,6 +82,35 @@ bloom or veiling glare, no heavy vignette, no depth-of-field blur on UI slabs. B
 UI text is as crisp as the real app on a good screen. Depth comes from parallax, scale and one key
 light, not from haze. Bloom only on small bright things (a click flash, $ACTIVITY tokens), never
 over the frame.
+
+## 3c. Transitions are 3D tricks made of the film's own objects
+
+The client on Spawnpad pass 1: "I want all transitions to be 3D and done through coins and some sort
+of 3D elements: coins flipping and covering the camera, and whoosh whoosh from left and right …
+really really nice looking." A camera glide from one slab to the next, or an object flying straight
+to its target, is not a transition. Every join between scenes is one of these, built from the
+product's own 3D things (for a coin product: coins first, then tokens, faces, the clock):
+
+| id | name | what happens | best for |
+|---|---|---|---|
+| T1 | Coin to lens | the hero coin winds up, flies at the camera on an arc, fills the lens, flips (the flip is the cut), flies back out on an arc to its target and settles with one overshoot | the hero object changing scene (launch → live) |
+| T2 | Coin curtain | a grid of coins sweeps in from one side flipping on a 2–5 frame stagger, covers the frame, flips away from the other side | big idea changes (app → concept), closing to the end card |
+| T3 | Whoosh pass | 3–5 big coins whip past the lens left→right or right→left, motion-blurred, the camera whips with them | app screen → app screen, 14–20 frames |
+| T4 | Through the shape | fly into a coin's or face token's face; its circle becomes the next scene's circle | the same thing seen in concept and in the app |
+| T5 | Burst | the product's reward tokens burst at the lens and cover it | only around the reward idea |
+
+Rules:
+- 14–40 frames per transition, on the beat grid; the full cover lasts ≤ 8 frames.
+- The transition object starts where the last focus was and ends where the next focus is.
+- Never the same transition on two joins in a row. The hero coin's T1 is used at most twice.
+- Every transition carries the design-process motion laws: anticipation (6–10 frame wind-up), arcs,
+  follow-through (one overshoot, parts land at different times), stagger 2–5 frames (max 6 items),
+  stage the focus (nothing else moves during the cover), motion blur only on the fast part, the coin
+  face sharp at the flip.
+- Sound: a whoosh panned to the direction of travel, its peak on the cover frame; a metallic tick per
+  flip.
+- Write the join map (`TRANSITIONS.md`: every join, its frame, its transition) as part of the motion
+  plan, and show the client a test reel of the transitions on one join before building all of them.
 
 ## 4. Type in 3D
 
@@ -117,10 +148,15 @@ UI (reflections were clutter in the first 3D film).
 - **G7 test shot with music, shown to the client, before the full build.** About 10 s covering one
   concept → app hand-off. Never build the whole film on stills alone: the sea film passed every still
   and failed on feel in ten seconds of playback.
+- **Transition reel before the full build.** T1–T5 performed on one join, about 2.5 s each with
+  sound, on one page. The client picks or approves the join map.
 - Review lens add-on: "Does this frame show the product or scenery?" Any frame where the product's
   own things are not the subject is a blocker.
 
 ## References
+
+- Spawnpad pass 1 notes and the transition map: `zaps-video/spawnpad-3d/MINDSET.md` (last
+  section), `TRANSITIONS.md`.
 
 - Spawnpad 3D storyboard v3 (concept → app), `zaps-video/spawnpad-3d/STORY.md`, `storyboard.html`.
 - Rejected: The Tide (`zaps-video/spawnpad-3d/TIDE-STORY-REJECTED.md`, `cuts/tide-pass1.mp4`).

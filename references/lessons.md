@@ -281,3 +281,19 @@ and no moving test with music was shown before the full build.
 **Rule:** in a 3D product film the app's own things are the 3D objects, in one brand-ground space
 (`styles/ui-space-3d.md`). Every idea runs concept scene → app scene. Match the product's energy.
 Show the client a moving storyboard, then a 10 s test shot with music, before building the film.
+
+## 26. The objects were right; the joins and the ground were wrong
+
+The Spawnpad UI-space film, pass 1: the client liked the 3D elements (the coin flip, the keycap, the
+staircase, the tank) and rejected three things. The background had "a lot of random random objects"
+(a ticker-tape wall, scattered coins, tiny far-off screens in the reveal) and read as "design wise
+extremely bad". The end card's logo was redrawn instead of copied. And the transitions were camera
+glides or an object flying straight to its target: "that transition should have been like the coin
+coming to the camera and going back to that rally dot … I want all transitions to be 3D and done
+through coins … coins flipping and covering the camera, and whoosh whoosh from left and right."
+
+**Rule:** plain ground, nothing in frame that isn't the subject or carrying the eye to it. Copy the
+logo from the app code. Treat every join as a designed 3D trick built from the product's own objects
+(`styles/ui-space-3d.md` §3c), plan a join map with the motion plan, and show a transition reel on one
+join before building them all. Run the design-process motion laws (anticipation, arcs,
+follow-through, stagger, staging) on every transition.
