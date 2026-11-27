@@ -3,7 +3,7 @@
 // The curve core (C1 C2 C3 springs, C4 C4c C5 C6 beziers, C8 ring, C9 hover, C11 chirp) lives in
 // curves.ts, unchanged from the Base v2 and Discover films.
 
-import {C1, C2, C3, P, c4, c4c, c5, c6, chirp, clamp, ez, hover, lerp, logLerp, mixP, sp, type P2} from './curves';
+import {C1, C2, C3, P, c4, c4c, c5, c6, clamp, ez, hover, lerp, logLerp, mixP, sp, type P2} from './curves';
 import {LAYOUT, VIEW} from './ui';
 export * from './curves';
 
@@ -324,53 +324,36 @@ export const IND = '#6961FF';
 export const BLUE = '#352EFF';
 export const groundAt = (t: number) => (t < EV.flip1 ? INK : t < EV.drop ? IND : t < EV.pull ? INK : t < EV.black ? BLUE : INK);
 
-// ---------------------------------------------------------------- riso shapes (F1 entry, C9 hover, parallax)
-// The window sits under the type band, so the shapes live in the side margins and low corners.
-export type ShapeKind = 'blob' | 'pill' | 'ring' | 'half' | 'disc';
-export type ShapeDef = {kind: ShapeKind; size: number; home: P2; depth: number; enter: number; from: P2; hz: number; amp: number; ph: number; rot0: number};
-export const SHAPES: ShapeDef[] = [
-  {kind: 'blob', size: 250, home: P(130, 900), depth: 0.22, enter: -0.35, from: P(-260, 1260), hz: 0.17, amp: 14, ph: 0, rot0: -12},
-  {kind: 'pill', size: 210, home: P(1790, 250), depth: 0.3, enter: -0.27, from: P(2250, -180), hz: 0.23, amp: 10, ph: 2.4, rot0: -28},
-  {kind: 'ring', size: 170, home: P(1800, 930), depth: 0.42, enter: -0.19, from: P(2200, 1000), hz: 0.29, amp: 12, ph: 4.8, rot0: 0},
-  {kind: 'half', size: 150, home: P(120, 300), depth: 0.36, enter: -0.11, from: P(-250, 120), hz: 0.21, amp: 9, ph: 7.2, rot0: 18},
-  {kind: 'disc', size: 96, home: P(90, 600), depth: 0.5, enter: EV.drop + 0.12, from: P(-220, 760), hz: 0.31, amp: 8, ph: 1.3, rot0: 0},
-  {kind: 'pill', size: 150, home: P(1835, 590), depth: 0.4, enter: EV.drop + 0.2, from: P(2250, 380), hz: 0.19, amp: 9, ph: 3.1, rot0: 34},
+// ---------------------------------------------------------------- the background (ground.tsx, style section 7)
+// The ticker-wall tape under everything. It reads the beat grid, the hits, the flips, where the eye
+// is, and where the type is (it stays out from under every line).
+export const BEATS = Array.from({length: Math.round(DUR / Q) + 1}, (_, i) => i * Q);
+/** the slams and cuts the tape lights up on */
+export const HITS = [EV.l2, EV.drop, EV.count, EV.started, EV.burns, EV.pull, EV.decides, EV.black, EV.logo];
+/** the ground flips (the cuts in groundAt) */
+export const FLIPS = [EV.flip1, EV.drop, EV.pull, EV.black];
+/** Screen boxes of the type on screen, one per section, read off the Race film's frames.
+ *  A new film writes its own from its own line positions. */
+export const TYPE_BOXES: {from: number; to: number; box: {x: number; y: number; w: number; h: number}}[] = [
+  {from: 0, to: EV.titleOut + 0.3, box: {x: 120, y: 230, w: 1680, h: 460}}, // zETH MINER / LEADERBOARD
+  {from: EV.live, to: EV.drop, box: {x: 20, y: 150, w: 1400, h: 210}}, // IS LIVE. (slides left in A3)
+  {from: EV.drop, to: EV.handoffEnd, box: {x: 300, y: 60, w: 1320, h: 900}}, // SUPPLY / number / COUNTDOWN
+  {from: EV.started, to: EV.toAct, box: {x: 400, y: 110, w: 1120, h: 230}}, // HAS STARTED.
+  {from: EV.every, to: EV.wordsOut + 0.2, box: {x: 420, y: 80, w: 1080, h: 400}}, // EVERY TRADE / BURNS IT.
+  {from: EV.pin, to: EV.toDay + 0.42, box: {x: 420, y: 90, w: 1080, h: 220}}, // the pinned supply number
+  {from: EV.more, to: EV.pull, box: {x: 280, y: 160, w: 1360, h: 210}}, // MORE ETH ACTIVITY, / LOWER SUPPLY.
+  {from: EV.pull, to: EV.push, box: {x: 200, y: 110, w: 1520, h: 230}}, // THE COMMUNITY / DECIDES THE SUPPLY.
+  {from: EV.push, to: EV.black, box: {x: 300, y: 120, w: 1320, h: 220}}, // IT LOCKS SOON.
+  {from: EV.black, to: EV.logo, box: {x: 560, y: 260, w: 800, h: 560}}, // padlock, THEN...
+  {from: EV.logo, to: DUR, box: {x: 620, y: 310, w: 700, h: 200}}, // the end card: logo
+  {from: EV.tag, to: DUR, box: {x: 440, y: 580, w: 1040, h: 130}}, // tagline
+  {from: EV.url, to: DUR, box: {x: 680, y: 740, w: 560, h: 110}}, // URL
 ];
-/** C11 chirp under the breakdown before the drop, released in 50 ms by the drop. */
-export const tension = (t: number) =>
-  t < EV.drop ? chirp(t, EV.chirp, EV.drop - EV.chirp) : chirp(t, EV.chirp, EV.drop - EV.chirp) * Math.exp(-(t - EV.drop) / 0.05);
-/** End-card dolly on the shapes only (the type holds still): log speed 4 %/s, eased in on C4. */
-export const endDolly = (t: number) => {
-  const a = EV.logo - 0.1, d = 0.6, r = 0.04;
-  if (t <= a) return 1;
-  const n = 24;
-  const tt = Math.min(t, a + d);
-  let acc = 0;
-  for (let i = 0; i < n; i++) acc += c4((((i + 0.5) / n) * (tt - a)) / d);
-  acc *= (tt - a) / n;
-  return Math.exp(r * (acc + Math.max(0, t - a - d)));
-};
-export const shapePose = (t: number, s: ShapeDef) => {
-  if (t < s.enter) return null;
-  const cam = camera(t);
-  const m0 = 0.8 * drift(t);
-  const ex = ez(t, s.enter, 0.8, c4);
-  const ey = sp(t, s.enter, C1);
-  // in A9 the camera pushes 4x into the number; the shapes only feel a softened share of it
-  // after the black the shapes glide back to the home framing (C4, 0.6 s) instead of snapping
-  const kPush = Math.min(cam.s, 1.3 * drift(t));
-  const kCam = t < EV.black ? kPush : lerp(Math.min(1.3 * drift(EV.black), Math.max(cam.s, m0)), m0, ez(t, EV.black, 0.6, c4));
-  const k = Math.pow(kCam / m0, s.depth) * Math.pow(endDolly(t), 0.5 + s.depth);
-  // A8: the top-right pill steps up and out, clear of the full stop of DECIDES THE SUPPLY.
-  // and the top-left half disc steps down and out, clear of its D
-  const clear = ez(t, EV.pull, 0.8, c4) * (1 - ez(t, EV.push, 0.8, c4));
-  const off = s.home.x === 1790 ? P(170, -70) : s.home.x === 120 ? P(-70, 90) : P(0, 0);
-  const base = P(lerp(s.from.x, s.home.x, ex) + off.x * clear + hover(t, s.amp * 0.6, s.hz * 0.5, s.ph + 1), lerp(s.from.y, s.home.y, ey) + off.y * clear + hover(t, s.amp, s.hz, s.ph));
-  return {
-    p: P(960 + (base.x - 960) * k, 540 + (base.y - 540) * k),
-    scale: k * (1 + 0.035 * tension(t)),
-    rot: s.rot0 + lerp(-40, 0, ex) + hover(t, 3, s.hz * 0.5, s.ph + 2),
-  };
+export const typeBoxes = (t: number) => TYPE_BOXES.filter((b) => t >= b.from && t < b.to).map((b) => b.box);
+/** The eye: the centre of the line on screen, else the window. */
+export const focusAt = (t: number): P2 => {
+  const b = typeBoxes(t)[0];
+  return b ? P(b.x + b.w / 2, b.y + b.h / 2) : P(960, 620);
 };
 
 // ---------------------------------------------------------------- end: the last dot -> the logo

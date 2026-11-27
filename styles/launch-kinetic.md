@@ -25,7 +25,7 @@ Each film follows this shape. Lengths scale with the film; the order holds.
 | Hook (1 bar) | name the thing in the first frame | Two lines of huge type slam in, one per beat. The ground flips INK → IND on the off-beat. The product window rises behind the type before the bar ends. |
 | Product reveal | show the real UI, whole | The browser window (or phone) settles with the whole window in frame. One line rises from behind the window's top edge. The UI's parts are already moving (rows climbing, numbers ticking). |
 | Tour | one UI element per 2 to 4 bars | The camera glides between cards (log zoom, C4c). Each element does its own thing on the beat. A new line names it; consecutive lines never share an entrance. |
-| Tension | wind up before the drop | Shapes tighten on a chirp (C11, 1.5 → 6 Hz) for the last half bar. The music builds. |
+| Tension | wind up before the drop | The tape ticks on every half beat for the last bar (add the half beats to `beats`). The music builds. |
 | Drop | the big idea | Hard cut to INK on the downbeat. The idea fills the frame as type or as the UI's own number at frame size. Loudest hit so far. |
 | Hand-off | carry the eye back into the UI | The frame-size thing flies into its place inside the card and becomes the card's own element. |
 | Mechanism | show cause and effect | Each event lands on a beat (a row drops in, a counter ticks) and visibly moves something else on the same frame. |
@@ -40,8 +40,8 @@ Counts from the Race film (36 s at 160 bpm): 10 beats, 9 lines, 3 ground flips, 
 | token | hex | job |
 |---|---|---|
 | INK | `#0E1116` | main ground, the drop, black for the suspense cut |
-| IND | `#6961FF` | hook ground, riso shape ink 1 |
-| BLUE | `#352EFF` | pull-back ground, riso shape ink 2 |
+| IND | `#6961FF` | hook ground |
+| BLUE | `#352EFF` | pull-back ground |
 | OFF | `#EEF0F4` | all display type, padlock shackle |
 | MUTED | `#9AA3B2` | quiet lines |
 | YEL | `#F4FF1E` | the ZAPS mark ONLY (plus yellow the shipped UI already has) |
@@ -114,15 +114,62 @@ Exits: lines leave on C5 (tense pull, leaves at full speed), up or along their a
   zooms feel even.
 - Every camera move on C4c (bezier 0.4, 0, 0.3, 1), which starts with zero added speed so the move
   leaves the drift without a kick.
-- Drift on every hold (C9 hover on the window and shapes), so no frame freezes.
+- Drift on every hold (C9 hover on the window, the tape under it), so no frame freezes.
 - Shutter motion blur by accumulation only on fast moves (the bolt fly-in, odometer wheels).
 
-## 7. Riso shapes
+## 7. Background
 
-Flat two-ink shapes (IND body, BLUE sliver offset +4, −4 px) with fine grain that changes at
-12 fps. They sit in the margins, hover on C9 out of step, and tighten on the C11 chirp before the
-drop. They step clear of the type and never sit behind a line. Texture lives on the shapes only,
-never the ground or the letters.
+The ground is a flat colour with one quiet layer on it: the tape. It is the launchpad's own ticker
+wall (`components/launchpad/shell/ticker-wall.tsx` in zaps-demo): rows of 9-dot LED tape with
+coins on it ("$FROG $4.2M ▲412%" and the bolt), drawn tone on tone. A viewer should not notice it
+on the first watch. They should feel that the market is moving behind the type.
+
+`src/ground.tsx` draws it on one canvas. Put `<Ground>` first in the film and feed it from
+`motion.ts`:
+
+```tsx
+<Ground t={t} color={groundAt(t)} beats={BEATS} hits={HITS} flips={FLIPS}
+  focus={focusAt(t)} keepOut={typeBoxes(t)} tickers={COINS} />
+```
+
+| prop | what it gives the tape |
+|---|---|
+| `beats` | every beat. Each one ticks the rows 2 dots (12 px) forward on C4 in 0.25 s. |
+| `hits` | slams, cuts and the drop. The rows near the focus light up and fall back in 0.45 s. |
+| `flips` | ground cuts. The ground still cuts; the wall rolls up one row on C6 in 0.3 s, like a board turning over. |
+| `focus` | where the eye is. Hits light the rows at this height. |
+| `keepOut` | a box for every line of type on screen. The tape clears 24 px around it and fades in over 56 px. |
+| `tickers` | the film's own coins. Use the real ones from the product. |
+
+Rules:
+
+- **Budget.** At rest the tape lifts the ground's luma by 4 % (`GROUND_REST`). A hit takes the rows
+  near the focus to 7 % on IND (`GROUND_PEAK`). On INK the hit rises half as far, because the same
+  step reads stronger on a dark ground. Measured on the encoded test clip, the margins sat at 3.6 %
+  on INK and 4.0 % on IND (99th percentile) and never passed 6.5 %.
+- **Tone.** Lilac `#C3C0FF` on INK, white on IND and BLUE, at the alpha that gives the budget
+  (`toneOf`). Never YEL, green or red, even though the app's wall uses them.
+- **Type wins.** No dot sits behind or inside a letter. Every line on screen goes in `keepOut`.
+- **Corners fall to 55 %**, so nothing lights up at the edge of the frame.
+- **It always moves, one way.** Rows drift left and right in turn at 54, 63 or 72 px/s (about
+  1 px a frame, under the 4 px reading limit) plus the beat ticks. On a still foreground this alone
+  passed freezedetect (n=0.002, d=0.25), but only just: speed does not help, because freezedetect
+  compares against a frame 0.25 s back and the tape has moved a whole pattern by then. Keep the camera
+  drift on every hold too. Never add a float or a wobble to pass it.
+- **Deterministic and cheap.** Each tape row is drawn once into a bitmap strip and blitted every
+  frame: 0.9 ms a frame. No random numbers, no SVG filters.
+
+Never:
+
+- Blobs, pills, rings or any shape parked in a margin. They were dropped in 2026-11 (lessons 24).
+- Grain or noise on the ground.
+- A glow or light patch. It reads as a blob.
+- Anything above 7 %, or anything that moves faster than the type.
+
+`variant` keeps four other backgrounds from the same test (`pulse`: dot grid with rings from the
+focus on each beat; `sweep`: a moving key light; `candles`: a scrolling candle chart; `pixel`: a
+field of pixel bolts that tears on hits). Use them only when a film needs that idea. None of them
+passed freezedetect on its own: the slow, sparse or soft ones change too few pixels in 0.25 s.
 
 ## 8. Motion feel (curves, exact numbers in `src/curves.ts`)
 
@@ -136,8 +183,8 @@ never the ground or the letters.
 | C5 tense pull | bezier 0.7, 0, 0.84, 0 | leaving fast | exits only |
 | C6 whip | bezier 0.85, 0, 0.15, 1 | snap | slot rolls, page changes |
 | C8 ring | A sin(2πft) e^(−dt) | wobble | lock 4° at 4 Hz, decay 7; glow ring |
-| C9 hover | A sin(2πft + φ) | alive | window, shapes, live dot |
-| C11 chirp | 1.5 → 6 Hz | tension | shapes before the drop |
+| C9 hover | A sin(2πft + φ) | alive | window, live dot |
+| C11 chirp | 1.5 → 6 Hz | tension | a wind-up before the drop |
 
 Springs use the closed-form damped oscillator in seconds, never Remotion's default spring. Settled
 values return exactly 1 (CSS cannot read "1e-7"). 60 fps.
@@ -174,7 +221,7 @@ values return exactly 1 (CSS cannot read "1e-7"). 60 fps.
 
 1. Copy `templates/launch-kinetic/` into the film folder. Copy `public/fonts/` and the music and SFX
    files from the reference film folder (they are not in this repo for licence reasons).
-2. Keep `curves.ts`, `kit.tsx`, the odometer, `BehindLine`, the shapes and the end card. Replace
+2. Keep `curves.ts`, `kit.tsx`, `ground.tsx`, the odometer, `BehindLine` and the end card. Replace
    `ui/` with the new product's UI rebuilt from its code, and `EV` in `motion.ts` with the new beats.
 3. Write the beat list in the flow of section 1, one text move per line from section 4.
 4. Pick the music offset so the drop and the final chord land on your beats, then build the mix.

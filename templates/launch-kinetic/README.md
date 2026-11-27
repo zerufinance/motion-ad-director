@@ -4,7 +4,10 @@ The code of the zETH Race film (36 s, 2026-11), the reference film for `styles/l
 Read that style file first.
 
 - `src/curves.ts`: the curve core C1..C11. Keep unchanged.
-- `src/kit.tsx`: palette, fonts, riso shapes and grain, shutter blur. Keep.
+- `src/kit.tsx`: palette, fonts, grain, shutter blur. Keep. (`RisoShape` stays for old films; new films
+  do not use it.)
+- `src/ground.tsx`: the ground and its background, the ticker-wall tape (style section 7). Keep; feed it
+  the film's beats, hits, flips, focus and type boxes from `motion.ts`.
 - `src/motion.ts`: `EV` (every event time), the camera and every moving value as a function of time.
   Replace the events with the new film's beats.
 - `src/Film.tsx`: every text move (section 4 of the style), the odometer, `BehindLine`, the padlock,

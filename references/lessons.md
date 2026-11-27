@@ -247,3 +247,18 @@ please reuse it."
 existing shot code it can reuse (re-time, re-compose, re-skin) before planning
 anything new, write that map into `MINDSET.md`, and build only what is new.
 The motion director and builders start from the old shot files.
+
+## 24. Blobs in the margins read as noise
+
+launch-kinetic films parked riso blobs, pills and rings in the margins, hovering on C9 over a flat
+ground. The client: "like some random blobs just shaking in the background and a plain colour ...
+it should be extremely subtle but it should have some sort of a personality." An 18 px circular
+float added to pass freezedetect was rejected the same way.
+
+Five backgrounds were built and rendered under real type (`zaps-video/spawnpad-launch/bg-lab/`).
+The pick was the product's own ticker wall, tone on tone at 4 %, ticking on the beat. It was the
+only one with an idea from the product and the only one that kept frames alive by itself.
+
+**Rule:** the background is an idea from the product or the music, held to a 4 % luma budget
+(7 % on a hit), kept out from under the type, and moving in one direction. No decorative shapes.
+See `styles/launch-kinetic.md` section 7.

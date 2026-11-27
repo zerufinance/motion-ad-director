@@ -1,11 +1,12 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {
-  ACT_LAND, BLUE, BOARD_MOVES, BWIN, BWIN_X0, BWIN_Y0, C1, C2, C3, CLAN_MOVES, DAY_TRADES, EV, FPS, INK, IND, KNOCKS, LK, P, SHAPES, SCROLL,
-  actEnter, blackout, boardZaps, c4, c5, c6, camScreen, camera, clamp, dayState, ez, fringe, groundAt, hover, knockJolt, lerp, logLerp, pageToWorld,
-  ring, rowSlots, screenOn, scrollAt, shapePose, sp, springVel, supplyAt, viewToWorld, winPose, type P2,
+  ACT_LAND, BEATS, BLUE, BOARD_MOVES, BWIN, BWIN_X0, BWIN_Y0, C1, C2, C3, CLAN_MOVES, DAY_TRADES, EV, FLIPS, FPS, HITS, INK, IND, KNOCKS, LK, P, SCROLL,
+  actEnter, blackout, boardZaps, c4, c5, c6, camScreen, camera, clamp, dayState, ez, focusAt, fringe, groundAt, hover, knockJolt, lerp, logLerp, pageToWorld,
+  ring, rowSlots, screenOn, scrollAt, sp, springVel, supplyAt, typeBoxes, viewToWorld, winPose, type P2,
 } from './motion';
-import {FONT, Fonts, GrainDefs, LOGO_BOLT, MUTED, OFF, RisoShape, Shutter, YEL, measure, useFonts} from './kit';
+import {FONT, Fonts, GrainDefs, LOGO_BOLT, MUTED, OFF, Shutter, YEL, measure, useFonts} from './kit';
+import {Ground} from './ground';
 import {LAYOUT, RaceViewport, SAMPLE, SUPPLY_NUM_STYLE, ShareCard, UI_FONT_CSS, useUiAssets, type ActRow, type PageState} from './ui';
 
 // ============================================================================ helpers
@@ -26,29 +27,6 @@ const frOff = (t: number, land: number, px = 7) => {
   const d = fringe(t, land, px);
   return d > 0.15 ? `${d}px ${-d}px 0 ${BLUE}` : undefined;
 };
-
-// ============================================================================ shapes
-const shapeInk = (t: number, i: number) => {
-  const g = groundAt(t);
-  if (i === 0) return {color: BLUE, second: INK};
-  if (g === IND) return {color: BLUE, second: INK};
-  if (g === BLUE) return {color: IND, second: INK};
-  return i % 2 ? {color: BLUE, second: IND} : {color: IND, second: BLUE};
-};
-const Shapes: React.FC<{t: number}> = ({t}) => (
-  <>
-    {SHAPES.map((s, i) => {
-      const q = shapePose(t, s);
-      if (!q) return null;
-      const ink = shapeInk(t, i);
-      return (
-        <div key={i} style={abs({left: 0, top: 0, transform: tx(q.p.x - s.size / 2, q.p.y - s.size / 2, `rotate(${q.rot}deg) scale(${q.scale})`)})}>
-          <RisoShape kind={s.kind} size={s.size} color={ink.color} second={ink.second} />
-        </div>
-      );
-    })}
-  </>
-);
 
 // ============================================================================ page state (the real page, animated)
 const NEW_ACT: ActRow[] = [
@@ -732,12 +710,11 @@ export const Film: React.FC = () => {
       <Fonts />
       <style>{UI_FONT_CSS()}</style>
       <GrainDefs />
-      {t < EV.black && <Shapes t={t} />}
+      <Ground t={t} color={groundAt(t)} beats={BEATS} hits={HITS} flips={FLIPS} focus={focusAt(t)} keepOut={typeBoxes(t)} />
       <IsLive t={t} />
       <MoreLess t={t} />
       <World t={t} />
       {bo > 0 && t < EV.black + 0.15 && <div style={abs({inset: 0, background: INK, opacity: bo})} />}
-      {t >= EV.black && <Shapes t={t} />}
       <TitleA1 t={t} w2={m?.w2 ?? 190} />
       <SupplyCountdown t={t} />
       <BigNumber t={t} numW={numW} f={{...numF, digitW, commaW}} />
