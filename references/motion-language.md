@@ -470,6 +470,33 @@ C9 weightless hover (0 to 192f)     C11 tension chirp (0 to 72f)
 
 Run `node tools/curves.cjs <out_dir>` for full ASCII and SVG plots of all 12.
 
+### C13–C18: speed-ramp curves for transitions (added 2026-11-28)
+
+The client on the Spawnpad 3D transitions: "slow, too fast, and then too slow". A transition is a
+speed ramp, never an even move: a slow start (or a wind-up backwards), a burst that covers most of
+the distance in a few frames, then a long settle. C6 is symmetric; these are not. Numbers measured
+from the bezier (peak = the fastest slope ÷ the average slope).
+
+| curve | numbers | shape | peak | feel / use |
+|---|---|---|---|---|
+| C13 speed ramp | bezier (0.7, 0, 0.1, 1) | slow until 42 %, then the burst, 90 % by 62 %, a 38 % tail for the last 10 % | 5.2 × at t 0.42 | hype, action-film ramp; the default for any coin pass or camera whip in a transition |
+| C14 parabolic toss | y = 4h·t(1−t) on linear t; x on C1 | an arc under gravity: fast up, hang at the apex (slowest at t 0.5), fast down | | playful, "flipped coin"; anything thrown to a target (a coin to a dot, tokens to a face) |
+| C15 back in-out | bezier (0.68, −0.55, 0.27, 1.55) | dips 9.3 % backwards (the wind-up), bursts, shoots 9.3 % past, comes back | 5.3 × at t 0.48 | cheeky, meme, "weird" curve; a coin flying at the lens and back, the keycap |
+| C16 launch | bezier (0.6, −0.28, 0.2, 1) | a 4 % pull back, then a ramp with a long clean settle, no overshoot | 3.8 × at t 0.42 | confident takeoff; the hero coin leaving its card |
+| C17 dive | scale = exp(t′·ln S), t′ on C5 | log zoom that keeps accelerating into the cut, then C1 on the far side | ends at full speed | wonder, going inside; through-the-coin (T4) |
+| C18 cascade | each item starts 2–5 frames after the last along the sweep direction (max 6 staggered), each item's flip on C3, the wall's travel on C13 | a wave | | reveal, scale, "a lot of coins"; the coin curtain (T2) |
+
+**Pick by emotion:** hype or urgency → C13 · playful toss → C14 · cheeky or meme → C15 · confident
+start → C16 · wonder or going deeper → C17 · scale or reveal → C18 · a landing → C3 for a light thing
+(a coin into a dot), C2 for a heavy one (the bolt, a slab), C8 to ring after a big hit.
+
+**Rules:**
+- Every transition has three phases: wind-up 15–25 % of its frames, burst 20–30 % covering at least
+  70 % of the distance, settle 40–50 %.
+- The cut or the full cover sits at the fastest frame (B2's rule), where sub-frame motion blur hides
+  it; the face of the hero coin is sharp again by the settle.
+- Two joins in a row never share both the transition and the curve.
+
 ---
 
 ## D. Camera language

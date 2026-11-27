@@ -103,6 +103,9 @@ Rules:
 - 14–40 frames per transition, on the beat grid; the full cover lasts ≤ 8 frames.
 - The transition object starts where the last focus was and ends where the next focus is.
 - Never the same transition on two joins in a row. The hero coin's T1 is used at most twice.
+- Every transition is a speed ramp ("slow, too fast, and then too slow") on a curve picked for its
+  emotion: C13–C18 in `references/motion-language.md` (C13 speed ramp, C14 parabolic toss, C15 back
+  in-out, C16 launch, C17 dive, C18 cascade). Write the curve per join in the join map.
 - Every transition carries the design-process motion laws: anticipation (6–10 frame wind-up), arcs,
   follow-through (one overshoot, parts land at different times), stagger 2–5 frames (max 6 items),
   stage the focus (nothing else moves during the cover), motion blur only on the fast part, the coin
