@@ -51,8 +51,14 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   light and particles travel, the next thing is already arriving. Check it:
   `ffmpeg -i shot.mp4 -vf freezedetect=n=0.002:d=0.25 -f null -` must find no
   freeze.
-- **Readable pace.** Every line holds long enough to read, max(10, 6 × words)
-  frames after it lands, plus at most one beat. Faster film, not faster moves.
+- **Readable pace, for someone who has never seen the product.** After a line
+  settles it holds 1.2 s + 0.3 s per word (2 words 1.8 s, 4 words 2.4 s), in
+  seconds, whatever the frame rate. An app screen is still and readable for
+  1.5 s before the cursor moves; the answer to a tap holds 1.2 s; a concept
+  change holds 1.5 s after it settles; the number that matters is still for
+  2 s. A transition takes 0.8–1.2 s. If the story doesn't fit the length, the
+  film gets longer or loses an idea; it never gets faster. (Lesson 27: the
+  old "6 frames a word" rule made a 46 s film nobody could follow.)
 - **Fonts are chosen for the feeling.** Each type scene picks its typeface
   for the emotion it should cause (loud and chaotic, cold and serious, calm and
   premium, playful). The brand's app fonts are not required; colour and

@@ -100,7 +100,9 @@ product's own 3D things (for a coin product: coins first, then tokens, faces, th
 | T5 | Burst | the product's reward tokens burst at the lens and cover it | only around the reward idea |
 
 Rules:
-- 14–40 frames per transition, on the beat grid; the full cover lasts ≤ 8 frames.
+- 0.8–1.2 s per transition (48–72 frames at 60 fps), on the beat grid; the full cover lasts
+  ≤ 0.15 s. Outside a cover nothing moves more than ~80 px a frame. Faster read as "not smooth at
+  all" on Spawnpad pass 2.
 - The transition object starts where the last focus was and ends where the next focus is.
 - Never the same transition on two joins in a row. The hero coin's T1 is used at most twice.
 - Every transition is a speed ramp ("slow, too fast, and then too slow") on a curve picked for its

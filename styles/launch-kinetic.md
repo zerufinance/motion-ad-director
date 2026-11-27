@@ -225,7 +225,7 @@ values return exactly 1 (CSS cannot read "1e-7"). 60 fps.
    `ui/` with the new product's UI rebuilt from its code, and `EV` in `motion.ts` with the new beats.
 3. Write the beat list in the flow of section 1, one text move per line from section 4.
 4. Pick the music offset so the drop and the final chord land on your beats, then build the mix.
-5. Check: `freezedetect` finds nothing, every line holds max(10, 6 × words) frames after landing,
+5. Check: `freezedetect` finds nothing, every line holds 1.2 s + 0.3 s per word after it settles,
    −14 LUFS.
 
 ## References

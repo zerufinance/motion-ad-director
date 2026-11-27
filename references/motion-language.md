@@ -172,11 +172,15 @@ frame, for at most 4 frames.
 
 ### Two derived constants used everywhere
 
-**Reading time.** 238 wpm = 3.97 words/s = **6 frames per word** at 24fps
-(24 / 3.97 = 6.05). Floor: **10 frames** for any single swapped word, the hold
-Raycast and Notion both use for one new item. So a line is readable when it has
-been still for `max(10, 6 × words)` frames, counted from its land frame, not its
-first frame.
+**Reading time (for a first-time viewer).** 238 wpm (3.97 words/s) is a
+skilled reader on running text about a subject they know. A first-time viewer
+of a moving ad first has to find the line, then read it, then link it to the
+picture. So a line is readable when it has been still for **1.2 s + 0.3 s per
+word**, counted from the frame it settles (60 fps: 72 + 18 × words frames; 24
+fps: 29 + 7 × words). The old `max(10, 6 × words)` frames gave a 4-word line 0.4
+s at 60 fps, and the Spawnpad film built on it was rejected as "way too fast …
+you are not letting the user read" (lessons 27). Screens: 1.5 s still before
+the cursor moves; a tap's answer 1.2 s; a concept change 1.5 s after it settles.
 
 **Highest oscillation.** At 24fps a cycle needs 4 frames to read as a wave
 (fewer, and up/down/up/down per frame reads as flicker). 24 / 4 = **6 Hz cap**
@@ -530,7 +534,7 @@ time to read it and then feel it. 2 × 36 = 72.
 |---|---|---|
 | burst | 6, then 4, then 3 | OpenAI burst 5.6f each; Robinhood burst goes 5.6f → 2.4f |
 | beat | 10 | Raycast and Notion one-item swaps |
-| read | max(10, 6 × words) after land | Brysbaert, above |
+| read | 1.2 s + 0.3 s × words after it settles | section 2, reading time |
 | hold | 72 to the length of the idea | section D |
 
 ### Rules

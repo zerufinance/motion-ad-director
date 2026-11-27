@@ -297,3 +297,20 @@ logo from the app code. Treat every join as a designed 3D trick built from the p
 (`styles/ui-space-3d.md` §3c), plan a join map with the motion plan, and show a transition reel on one
 join before building them all. Run the design-process motion laws (anticipation, arcs,
 follow-through, stagger, staging) on every transition.
+
+## 27. Too fast to follow
+
+Spawnpad 3D, pass 2: 12 ideas and 13 coin transitions in 46 s. Every hold met the skill's reading
+rule (`max(10, 6 × words)` frames, written for 24 fps and a skilled reader), and the transitions were
+14–40 frames. The client: "the animations are not smooth at all. They are way too fast. You are not
+letting the user read what is happening. Think from a regular meme coin trader who has no idea what
+this is. How would he understand if you go this fast?"
+
+What went wrong: the length was fixed before the beats were timed, so every new idea or transition
+squeezed the holds; the reading rule counted frames, not seconds; and nobody watched the cut as a
+first-time viewer at full speed before showing it.
+
+**Rule:** time the beats from the reading budget (SKILL.md "Readable pace", in seconds) and let the
+length follow. Put the budget in the motion plan as a column (needed seconds vs given seconds) and
+fail the plan if any beat is short. To slow a built film, add a time map (film frame → story frame)
+with anchors on the beat grid and stretch the holds more than the moves, never a rebuild.

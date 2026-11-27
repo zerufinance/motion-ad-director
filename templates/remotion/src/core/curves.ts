@@ -199,8 +199,9 @@ export const shake6 = (frame: number, start: number, amp: number, phase = Math.P
   return amp * Math.exp(-5 * t) * Math.sin(2 * Math.PI * 6 * t + phase);
 };
 
-/** Reading time rule: a line is readable once still for max(10, 6 × words) frames. */
-export const readFrames = (words: number): number => Math.max(10, 6 * words);
+/** Reading time for a first-time viewer: still for 1.2 s + 0.3 s per word after it settles. */
+export const readFrames = (words: number, fps: number = FPS): number =>
+  Math.round(fps * (1.2 + 0.3 * words));
 
 // Speed and blur limits (motion-language 2, MOTION-PLAN 1.3)
 export const SHARP_MAX = 12; // px/frame: above this an element gets motion blur

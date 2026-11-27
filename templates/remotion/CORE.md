@@ -84,7 +84,7 @@ Cut to black: `bg={[[0, OFF], [104, '#000000']]}`.
 | `shake6(f, start, amp, phase, end)` | 6 Hz carrier with the e^(−5t) envelope; amp 8 peaks at 12.6 px/frame | `shake6(f, 66, 8, Math.PI / 4)` |
 | `velocity(fn, f)` | p(f) − p(f−1) of a position function | `velocity(dotAt, frame).v` |
 | `motionSigma(v)` | 0 at ≤ 12 px/frame, else min(12, 0.144·v) | `motionSigma(56) // 8.06` |
-| `readFrames(words)` | max(10, 6 × words) | `readFrames(3) // 18` |
+| `readFrames(words, fps = FPS)` | round(fps × (1.2 + 0.3 × words)) | `readFrames(3, 60) // 126` |
 | `goldenPhase(i)` | i × 2.4 rad | `goldenPhase(2)` |
 | `linearDrift(f, start, pxPerFrame)` | the only linear move (A12 at ≤ 12 px/frame) | `linearDrift(frame, 0, 12)` |
 | constants | `FPS 24`, `W 1920`, `H 1080`, `CENTER`, `SHARP_MAX 12`, `READ_MAX 4`, `FAST_MAX 83`, `BLUR_CAP 12`, `BLUR_K 0.144` | |
