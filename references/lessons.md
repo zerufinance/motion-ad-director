@@ -337,3 +337,16 @@ transitions, whenever a 3D coin flips and comes to the camera."
 **Rule:** easing shapes one object's move; a speed ramp retimes the whole world. Build the film on a
 time map from the start, so slow motion on hero moments and fast snaps between them are a table
 edit, not a rebuild.
+
+## 30. Notes stacked until the film left its own approved test shot
+
+Spawnpad 3D. The client approved a 10 s test shot. Over four passes each note was applied on top of
+the last: "app scenes bright and big" became a camera pushed until one button filled the frame;
+"too fast to read" became a time map that stretched the film to 85 s; "speed ramps" became 2× snaps.
+Pass 3b: "this shot [the test shot] was really really nice … everything was perfect in this one. This
+was not slow. You have made the video very very slow … UI is too much zoomed in … transitions are too
+fast … you are not understanding how far away you have to keep the UI and camera."
+
+**Rule:** measure the approved test shot into GRAMMAR.md (lens, distances, move durations and
+curves, peak speeds, holds, transition lengths) and judge every later change against it. Compare
+stills side by side with the test shot at the same story moments before any full render.

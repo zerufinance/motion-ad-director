@@ -56,7 +56,15 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   `ffmpeg -i shot.mp4 -vf freezedetect=n=0.002:d=0.25 -f null -`; a run it
   finds is fine on a held line with a still camera, and a blocker anywhere
   the picture looks dead.
-- **Readable pace, for someone who has never seen the product.** After a line
+- **The approved test shot is the spec.** Once the client approves G7, measure
+  it into `GRAMMAR.md`: lens, camera distance per kind of subject, move
+  durations, curves, peak on-screen speeds, hold lengths, transition lengths.
+  Every later scene, note and fix is checked against those numbers. A note
+  that pulls away from them ("push closer", "slow it all down", "snap faster")
+  is applied inside the grammar or pushed back on, never stacked on top
+  (lessons 30).
+- **Readable pace, for someone who has never seen the product.** Holds come
+  from the approved test shot first. Without one, after a line
   settles it holds 1.2 s + 0.3 s per word (2 words 1.8 s, 4 words 2.4 s), in
   seconds, whatever the frame rate. An app screen is still and readable for
   1.5 s before the cursor moves; the answer to a tap holds 1.2 s; a concept
@@ -83,11 +91,10 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   Anything else (idle hovers, bobbing, jitter, drifting particles, idle spin,
   wobble past one settle) reads as random and comes out. A still object on a
   hold is fine. Write the motion table (thing → job) for every shot.
-- **Speed ramps and slow motion on the hero moments.** Retime the whole
-  picture (time map, film frame → story frame): fast approach, ease into about
-  0.25× slow motion for 0.5–0.8 s on the hero frame (a coin filling the lens
-  and flipping, a burst at its peak), then snap out fast. Slow-mo frames are
-  sharp; blur scales with speed. Quick joins get a fast snap, no slow-mo.
+- **Slow hero moments, gentle ramps.** The hero object (a coin flipping
+  toward the camera) turns slowly and legibly, 1.5–2.2 s, the way the approved
+  Spawnpad test shot's coin did. Picture-wide speed ramps stay gentle: rate
+  0.4–1.2, eased, never a 2× snap (it read as "transitions too fast").
 - **Texture on elements only.** Never on the background, never inside text.
 - **Figures are rigged.** Separate parts rotating around anchor points.
 - **Blur only when motivated.** Motion blur on fast movement, or a focus

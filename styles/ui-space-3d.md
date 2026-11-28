@@ -74,8 +74,11 @@ the end-card bolt; no glow on UI slabs; sparks/tokens start at the trade point, 
   on C2). Every move is monotonic: no oscillation, no overshoot, no roll, no shake, no noise, no
   spring on the camera. Springs, wobbles and squash belong to objects. A hold is either still or one
   slow push-in (≤ 1.6 px a frame on anything being read).
-- App scenes frame the slab whole and readable (UI copy ≥ 40 px, the number that matters ≥ 64 px).
-  A slab is fully in frame or out of frame, never cut by the edge.
+- App scenes frame the whole screen; "focus" is a push of about 1.8× that still shows the focus area
+  with its context (the Spawnpad test shot: fov 30°, home slab at about 4.6 m, focus pushes at
+  2–2.5 m). Never one button or one card filling the frame: "like the whole screen is one card …
+  what the fuck bro". Readability comes from the push and the focus, not from filling the frame.
+  A slab is fully in frame or out, except the focus push, which may crop the screen's far edges.
 - Depth of field on concept scenes only when it isolates the focal object; app scenes stay sharp.
 
 ## 3b. Crisp, never fogged
