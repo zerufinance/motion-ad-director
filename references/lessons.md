@@ -314,3 +314,14 @@ first-time viewer at full speed before showing it.
 length follow. Put the budget in the motion plan as a column (needed seconds vs given seconds) and
 fail the plan if any beat is short. To slow a built film, add a time map (film frame → story frame)
 with anchors on the beat grid and stretch the holds more than the moves, never a rebuild.
+
+## 28. Random camera motion reads as a mistake
+
+Spawnpad 3D, pass 3. To pass "something moves on every frame" and the freeze check, the builders gave
+the camera hold drift, a punch-shake on the slam, roll overshoot after whoosh passes and a spring on
+flips. The client: "the shake of the camera looks very weird, like it is just rotary off. Either keep
+the camera still or use the curves to zoom. You don't have to do random motions by your own."
+
+**Rule:** the camera is still, or it makes one designed, monotonic move on a named curve. Motion that
+keeps a frame alive comes from the objects (a coin turning, tokens streaming), never from the camera.
+A still camera on a held line is not a freeze bug.

@@ -46,11 +46,16 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 - **One focal point at a time.** Keep it in the centre third. The first focus
   of a shot sits where the last one ended. When the focus must move, something
   travels there and carries the eye. Corners are framing, never information.
-- **Something moves on every frame.** A hold keeps the words still and
-  readable, never the frame: the camera drifts or pushes, the hero floats,
-  light and particles travel, the next thing is already arriving. Check it:
-  `ffmpeg -i shot.mp4 -vf freezedetect=n=0.002:d=0.25 -f null -` must find no
-  freeze.
+- **Something lives on every frame, but never by random camera motion.** A
+  hold keeps the words still and readable: the hero floats, light and
+  particles travel, the next thing is already arriving, or the camera makes
+  one slow push-in on a named curve. The camera is either still or on one
+  designed move; never shake, wobble, roll, handheld noise or a drift added
+  to pass the freeze check ("the shake of the camera looks very weird …
+  you don't have to do random motions by your own", lessons 28). Check:
+  `ffmpeg -i shot.mp4 -vf freezedetect=n=0.002:d=0.25 -f null -`; a run it
+  finds is fine on a held line with a still camera, and a blocker anywhere
+  the picture looks dead.
 - **Readable pace, for someone who has never seen the product.** After a line
   settles it holds 1.2 s + 0.3 s per word (2 words 1.8 s, 4 words 2.4 s), in
   seconds, whatever the frame rate. An app screen is still and readable for

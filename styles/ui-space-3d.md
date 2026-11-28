@@ -69,8 +69,11 @@ the end-card bolt; no glow on UI slabs; sparks/tokens start at the trade point, 
 - One unbroken path, but it moves like the music: whips, fly-throughs and tilts that land on the
   beat, with short holds (one beat) where a line or a number must be read. Never a chain of
   full stops with ease-in-out on every key: that reads as slow and dead.
-- A move is fast in the middle and settles on a named curve (launch-kinetic C-curves); a hold still
-  drifts (≤ 1.6 px a frame on anything being read).
+- The camera has two modes only: **still** (locked position, aim and lens), or **one designed move**
+  on a named curve (a push-in or zoom on C4, a pull-back, a transition's own C13–C17 move, a punch-in
+  on C2). Every move is monotonic: no oscillation, no overshoot, no roll, no shake, no noise, no
+  spring on the camera. Springs, wobbles and squash belong to objects. A hold is either still or one
+  slow push-in (≤ 1.6 px a frame on anything being read).
 - App scenes frame the slab whole and readable (UI copy ≥ 40 px, the number that matters ≥ 64 px).
   A slab is fully in frame or out of frame, never cut by the edge.
 - Depth of field on concept scenes only when it isolates the focal object; app scenes stay sharp.
