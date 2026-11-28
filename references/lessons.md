@@ -350,3 +350,17 @@ fast … you are not understanding how far away you have to keep the UI and came
 **Rule:** measure the approved test shot into GRAMMAR.md (lens, distances, move durations and
 curves, peak speeds, holds, transition lengths) and judge every later change against it. Compare
 stills side by side with the test shot at the same story moments before any full render.
+
+## 31. Box-true is not eye-true
+
+Spawnpad 3D, pass 4b ("otherwise this video is looking amazing"): the end card copied the app's
+logo boxes at 9× (a 288 px box padding a 180 px bolt, plus the gap), so the bolt and ZAPS read as two
+things: "the gap between the zap sign and ZAPS is very weird". Held frames had been framed by camera
+key, not by what ends up on screen: "some items are left focused, some are right heavy … not aligned
+as per the UI design". The opening DOGE coin filled the lens with soft 360 px art and had no real
+ramp.
+
+**Rule:** copy the logo's path, colour and font, then space it by ink at the film's size. Run a
+composition audit (centre, balance, type alignment, edges) on every held frame before the final
+render. A hero coin fills the lens only when its art is sharp at full frame; otherwise it passes at
+the test shot's distance. Every slow-mo is a C1-continuous rate ramp.

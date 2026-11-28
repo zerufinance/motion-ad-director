@@ -43,6 +43,12 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
 - **Motion graphics, not a slideshow.** Type comes in with a designed entrance.
   Letters change shape, colour, copy themselves, leave trails. The background
   colour can flip.
+- **Balanced, aligned frames.** Audit every held frame: the focal group's
+  centre within 4 % of the frame centre (unless balanced on purpose), left vs
+  right visual mass no worse than 60/40, each line of type either centred on
+  the focal group's axis or sharing an edge with the UI it sits on, nothing
+  within 5 % of the edge. Lockups (logo + word) are spaced by ink, not by the
+  app's padded boxes: about 0.4 cap height bolt-to-letter at film size.
 - **One focal point at a time.** Keep it in the centre third. The first focus
   of a shot sits where the last one ended. When the focus must move, something
   travels there and carries the eye. Corners are framing, never information.
