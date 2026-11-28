@@ -108,6 +108,12 @@ Rules:
   all" on Spawnpad pass 2.
 - The transition object starts where the last focus was and ends where the next focus is.
 - Never the same transition on two joins in a row. The hero coin's T1 is used at most twice.
+- Hero transitions get a **time-remap speed ramp** on top of their curves: the whole picture runs
+  at about 1.6× on the approach, eases into about 0.25× slow motion for 0.5–0.8 s while the coin fills
+  the lens and flips, snaps out at about 2×, and eases back to 1× for the landing. Ease the rate
+  itself (no step). Shutter blur scales with the rate, so the slow-mo coin face is crisp. The sound
+  swells and pitches down into the slow-mo and snaps out with it. The client asked for this after
+  seeing the slow coin flip in the first test shot.
 - Every transition is a speed ramp ("slow, too fast, and then too slow") on a curve picked for its
   emotion: C13–C18 in `references/motion-language.md` (C13 speed ramp, C14 parabolic toss, C15 back
   in-out, C16 launch, C17 dive, C18 cascade). Write the curve per join in the join map.

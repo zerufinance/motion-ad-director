@@ -78,8 +78,16 @@ Every agent on the film works to this. Copy it into the film's MINDSET brief
   the grid.
 - **Every motion is on a named curve.** Tense moments get high frequency and
   sharp peaks; calm ones are rounded. Damping is chosen per moment.
-- **Frames full but calm.** Elements enter, hover and travel on curves, but
-  quieter than the hero.
+- **Every motion is intentional.** Each moving thing has one job: it carries
+  the eye, shows the idea, answers an action, or is part of a transition.
+  Anything else (idle hovers, bobbing, jitter, drifting particles, idle spin,
+  wobble past one settle) reads as random and comes out. A still object on a
+  hold is fine. Write the motion table (thing → job) for every shot.
+- **Speed ramps and slow motion on the hero moments.** Retime the whole
+  picture (time map, film frame → story frame): fast approach, ease into about
+  0.25× slow motion for 0.5–0.8 s on the hero frame (a coin filling the lens
+  and flipping, a burst at its peak), then snap out fast. Slow-mo frames are
+  sharp; blur scales with speed. Quick joins get a fast snap, no slow-mo.
 - **Texture on elements only.** Never on the background, never inside text.
 - **Figures are rigged.** Separate parts rotating around anchor points.
 - **Blur only when motivated.** Motion blur on fast movement, or a focus

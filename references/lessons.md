@@ -325,3 +325,15 @@ the camera still or use the curves to zoom. You don't have to do random motions 
 **Rule:** the camera is still, or it makes one designed, monotonic move on a named curve. Motion that
 keeps a frame alive comes from the objects (a coin turning, tokens streaming), never from the camera.
 A still camera on a held line is not a freeze bug.
+
+## 29. Intentional motion, slow motion, speed ramps
+
+Same pass. The client widened lesson 28 to everything: "every motion needs to be intentional,
+otherwise it would look very random". The fix was an audit per segment: every moving thing named
+with its job, the rest removed. He then asked for the look of the first test shot's slow coin flip:
+"focus on slow motion and speed ramps a lot. Speed ramps will make this video look fantastic on
+transitions, whenever a 3D coin flips and comes to the camera."
+
+**Rule:** easing shapes one object's move; a speed ramp retimes the whole world. Build the film on a
+time map from the start, so slow motion on hero moments and fast snaps between them are a table
+edit, not a rebuild.
