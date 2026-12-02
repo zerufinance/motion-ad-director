@@ -68,6 +68,7 @@ you open, and it asks you what to pick before going on:
 | `references/element-prompts.md` | prompt recipe, sizes, keying |
 | `references/lessons.md` | what went wrong on the first film and the rule for each |
 | `references/zaps-example.md` | the worked example |
+| `prompt-chains/` | every prompt typed while making real films, in order |
 | `templates/workflow.js` | the full-build workflow; paths and film settings come in through `args` |
 | `templates/storyboard/` | storyboard and element prompt sheet generator (`python3 -I build.py`) |
 | `templates/key_elements.py` | green and white keying for generated images |
